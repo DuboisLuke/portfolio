@@ -1,0 +1,12 @@
+county_id,county_name,state_code,population,loaded_at
+001,Alpha County,UT,120000,2026-01-05 09:00:00
+002,Beta County,UT,45000,2026-01-05 09:00:00
+003,Gamma County,NM,80000,2026-01-05 09:00:00
+004,Delta County,NM,21500,2026-01-05 09:00:00
+005,Epsilon County,AZ,310000,2026-01-05 09:00:00
+006,Zeta County,CO,67000,2026-01-05 09:00:00
+007,Eta County,UT,9800,2026-01-05 09:00:00
+008,Theta County,NM,154000,2026-01-05 09:00:00
+009,Iota County,AZ,38200,2026-01-05 09:00:00
+010,Kappa County,CO,226000,2026-01-05 09:00:00
+002,Beta County,ut,43000,2025-12-01 09:00:00
