@@ -52,3 +52,26 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-fami
 
 .hero.photo{border:0;background:transparent;text-align:center;margin:10px 0 4px}
 .hero.photo img{width:200px;height:200px;object-fit:cover;border-radius:50%;border:3px solid var(--line);margin:0 auto}
+
+/* Draft v2: project cards */
+.kicker{font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--moss);font-weight:700;margin-bottom:0}
+.secintro{color:#3d4a42;max-width:70ch}
+.count{font-family:system-ui,sans-serif;color:var(--forest2);margin:4px 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:0 0 36px}
+.pgrid.featured{grid-template-columns:1fr 1fr}
+.pcard{border:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pcard>img{width:100%;height:190px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.pcard .banner{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+  background:var(--forest) url("assets/topo-header.jpg") center/cover;color:#fff;border-bottom:1px solid var(--line)}
+.pcard .banner span{font-size:1.25rem;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pbody h3{margin:0;color:var(--forest);font-size:1.18rem;line-height:1.3}
+.pbody p{margin:0}
+.context{font-family:system-ui,sans-serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--moss);font-weight:700}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0}
+.tags li{font-family:system-ui,sans-serif;font-size:.78rem;background:var(--stone);color:var(--forest);border-radius:999px;padding:3px 10px}
+.plinks{margin-top:auto;padding-top:8px;font-family:system-ui,sans-serif;font-size:.92rem}
+.plinks:empty{display:none}
+.cta{margin:6px 0 30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn.alt{background:transparent;color:var(--forest);border:2px solid var(--forest)}
+@media(max-width:640px){.pgrid.featured{grid-template-columns:1fr}.pcard>img,.pcard .banner{height:160px}}
