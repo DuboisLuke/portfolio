@@ -34,20 +34,80 @@ require([
       }
     };
   });
+  var routeColorRenderer = {
+    type: "unique-value",
+    field: "LineAbbr",
+    defaultSymbol: { type: "simple-line", color: "#2c5240", width: 2 },
+    uniqueValueInfos: routeInfos
+  };
+
+  // Frequency classes from C-TRAN GTFS (route-stats.json, computed by
+  // tools/compute_route_stats.py). Class is by typical weekday headway:
+  // midday, or peak for peak-only routes.
+  var FREQ_STYLE = {
+    frequent:   { color: "#0b6e4f", width: 4.5 },
+    moderate:   { color: "#3a86c8", width: 3 },
+    hourly:     { color: "#c98a3d", width: 2.2 },
+    infrequent: { color: "#9a8f7a", width: 1.8, style: "dash" }
+  };
+  var routeStats = {};  // LineAbbr -> stats, filled from route-stats.json
+
+  function frequencyRenderer() {
+    return {
+      type: "unique-value",
+      field: "LineAbbr",
+      defaultSymbol: { type: "simple-line", color: "#9a8f7a", width: 1.8, style: "dash" },
+      uniqueValueInfos: ROUTES.map(function (abbr) {
+        var s = routeStats[abbr];
+        var style = FREQ_STYLE[s ? s.frequencyClass : "infrequent"];
+        return {
+          value: abbr,
+          symbol: {
+            type: "simple-line",
+            color: style.color,
+            width: style.width,
+            style: style.style || "solid",
+            cap: "round",
+            join: "round"
+          }
+        };
+      })
+    };
+  }
+
+  function formatHeadway(min) {
+    if (min === null || min === undefined) return "no regular service";
+    if (min > 90) return "about every " + Math.round(min / 60 * 2) / 2 + " hours";
+    return "every " + min + " min";
+  }
+
+  function routePopupContent(feature) {
+    var a = feature.graphic.attributes;
+    var s = routeStats[a.LineAbbr];
+    if (!s) return "C-TRAN route " + a.LineAbbr + ", " + a.LineName + ".";
+    var rows = [
+      ["Weekday trips (both directions)", s.weekdayTrips],
+      ["Peak headway", formatHeadway(s.peakHeadwayMin)],
+      ["Midday headway", formatHeadway(s.middayHeadwayMin)],
+      ["Service span", s.spanStart + " to " + s.spanEnd],
+      ["End-to-end travel time", "about " + s.endToEndMin + " min"]
+    ];
+    var html = "<table class=\"popup-stats\">";
+    rows.forEach(function (r) {
+      html += "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td></tr>";
+    });
+    html += "</table><p class=\"fine\">Typical weekday, from C-TRAN GTFS schedule data. Headways are median gaps between departures at the terminal.</p>";
+    return html;
+  }
 
   var routesLayer = new FeatureLayer({
     url: ROUTES_URL,
     title: "C-TRAN routes",
     outFields: ["LineAbbr", "LineName"],
-    renderer: {
-      type: "unique-value",
-      field: "LineAbbr",
-      defaultSymbol: { type: "simple-line", color: "#2c5240", width: 2 },
-      uniqueValueInfos: routeInfos
-    },
+    renderer: routeColorRenderer,
     popupTemplate: {
       title: "Route {LineAbbr}: {LineName}",
-      content: "C-TRAN route {LineAbbr}, {LineName}."
+      content: routePopupContent
     }
   });
 
@@ -108,6 +168,22 @@ require([
   document.getElementById("toggle-stops").addEventListener("change", function (e) {
     stopsLayer.visible = e.target.checked;
   });
+  // Frequency coloring is on by default once stats load; the toggle
+  // switches back to one color per route. Legends swap to match.
+  var freqToggle = document.getElementById("toggle-frequency");
+  function applyColorMode() {
+    var byFreq = freqToggle.checked && Object.keys(routeStats).length > 0;
+    routesLayer.renderer = byFreq ? frequencyRenderer() : routeColorRenderer;
+    document.getElementById("legend-frequency").hidden = !byFreq;
+    document.getElementById("legend-routes").hidden = byFreq;
+  }
+  freqToggle.addEventListener("change", applyColorMode);
+  fetch("route-stats.json").then(function (r) { return r.json(); })
+    .then(function (data) {
+      routeStats = data.routes || {};
+      applyColorMode();
+    }).catch(function () { /* keep route colors if stats fail to load */ });
+
   // Vine highlight: dim every other route via a definition expression swap.
   document.getElementById("toggle-vine").addEventListener("change", function (e) {
     var select = document.getElementById("route-filter");
@@ -160,6 +236,8 @@ require([
     document.getElementById("toggle-vine").checked = false;
     document.getElementById("toggle-routes").checked = true;
     document.getElementById("toggle-stops").checked = true;
+    freqToggle.checked = true;
+    applyColorMode();
     routesLayer.visible = true;
     stopsLayer.visible = true;
     routesLayer.definitionExpression = null;

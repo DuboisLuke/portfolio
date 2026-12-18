@@ -32,6 +32,13 @@ button:hover{background:var(--forest2)}
 .swatch.vine{width:26px;height:6px;background:#b03a2e;border-radius:3px}
 .swatch.stop{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--forest2);margin:0 8px}
 .swatch.hub{width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--forest);margin:0 6px}
+.swatch.freq-frequent{width:26px;height:6px;background:#0b6e4f;border-radius:3px}
+.swatch.freq-moderate{width:26px;height:5px;background:#3a86c8;border-radius:2px}
+.swatch.freq-hourly{width:26px;height:4px;background:#c98a3d;border-radius:2px}
+.swatch.freq-infrequent{width:26px;height:0;border-top:3px dashed #9a8f7a}
+table.popup-stats{border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.92rem}
+table.popup-stats td{padding:4px 10px 4px 0;border-bottom:1px solid var(--line)}
+table.popup-stats td:last-child{text-align:right}
 #viewDiv{min-height:0}
 @media(max-width:760px){
   .layout{grid-template-columns:1fr;grid-template-rows:auto 62vh}

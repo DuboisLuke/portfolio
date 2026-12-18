@@ -28,23 +28,37 @@
     <h2>Explore</h2>
     <label class="check"><input type="checkbox" id="toggle-routes" checked> Bus routes</label>
     <label class="check"><input type="checkbox" id="toggle-stops" checked> Bus stops</label>
+    <label class="check"><input type="checkbox" id="toggle-frequency" checked> Color routes by frequency</label>
     <label class="check"><input type="checkbox" id="toggle-vine"> Highlight The Vine BRT lines</label>
     <label class="field" for="route-filter">Show one route</label>
     <select id="route-filter"><option value="">All routes</option></select>
     <button id="reset" type="button">Reset view</button>
 
     <h2>Legend</h2>
-    <ul class="legend">
+    <ul class="legend" id="legend-frequency">
+      <li><span class="swatch freq-frequent"></span>Frequent: every 15 minutes or better</li>
+      <li><span class="swatch freq-moderate"></span>Every 16 to 30 minutes</li>
+      <li><span class="swatch freq-hourly"></span>Every 31 to 60 minutes</li>
+      <li><span class="swatch freq-infrequent"></span>Less often than hourly</li>
+      <li><span class="swatch stop"></span>Bus stop</li>
+      <li><span class="swatch hub"></span>Transit center or park and ride</li>
+    </ul>
+    <ul class="legend" id="legend-routes" hidden>
       <li><span class="swatch line"></span>Route (one color per route)</li>
       <li><span class="swatch vine"></span>The Vine Green and Red lines</li>
       <li><span class="swatch stop"></span>Bus stop</li>
       <li><span class="swatch hub"></span>Transit center or park and ride</li>
     </ul>
+    <p class="fine">Frequency is the typical weekday headway from C-TRAN schedule data (midday, or peak for peak-only routes). Click a route for its trips, headways, service span, and end-to-end travel time.</p>
+
+    <h2>Ridership</h2>
+    <p class="fine">C-TRAN carried 4,965,677 trips in 2024, up 10 percent over 2023. The Vine on Fourth Plain was the busiest route at over 1 million trips, and The Vine on Mill Plain carried over 740,000 in its first full year. Source: <a href="https://www.c-tran.com/about-c-tran/news/news-releases/1777-c-tran-ridership-growth">C-TRAN news release</a>. Route-level ridership is not openly published, so the map colors routes by scheduled frequency instead.</p>
 
     <h2>Data</h2>
     <p class="fine">Routes and stops: Clark County GIS public services, reproduced with permission from C-TRAN (data published December 11, 2026).
       <a href="https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/CTranRoutes/MapServer">C-TRAN Routes service</a> ·
       <a href="https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/CTRANBusStops/MapServer">C-TRAN Bus Stops service</a>.
+      Frequency, headways, spans, and travel times computed from C-TRAN's official GTFS schedule feed (version 20260913-20270508, service from September 13, 2026), typical weekday.
       Basemap: OpenStreetMap contributors. Built with the ArcGIS Maps SDK for JavaScript 4.31.</p>
   </aside>
   <main id="viewDiv" aria-label="Map of C-TRAN bus routes and stops in Vancouver, Washington"></main>
