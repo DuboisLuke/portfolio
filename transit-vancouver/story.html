@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who does frequent transit reach in Vancouver, Washington? | Luke Dubois</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{display:block}
+  .story{max-width:820px;margin:0 auto;padding:36px 22px 64px}
+  .story h1{font-size:2.2rem;line-height:1.15;margin:.2em 0 .3em}
+  .story h2{font-size:1.35rem;margin:38px 0 10px}
+  .story p{font-size:1.06rem}
+  .lede{font-size:1.18rem;line-height:1.6}
+  .bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .bigstats div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+  .bigstats strong{display:block;font-size:1.7rem;color:var(--forest)}
+  .bigstats span{font-family:system-ui,sans-serif;font-size:.85rem;color:#555;line-height:1.4;display:block}
+  figure{margin:22px 0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
+  figcaption{font-family:system-ui,sans-serif;font-size:.88rem;color:#555;line-height:1.5;margin-top:8px}
+  .callout{background:#fff;border-left:4px solid var(--accent);padding:14px 18px;margin:22px 0}
+  .callout p{margin:0}
+  table.results{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.95rem;margin:16px 0}
+  table.results th,table.results td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+  table.results th:first-child,table.results td:first-child{text-align:left}
+  table.results th{color:var(--forest)}
+  .methods{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.6;color:#444}
+  .methods h2{font-family:Georgia,serif}
+  @media(max-width:640px){.bigstats{grid-template-columns:1fr}.story h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header class="site">
+  <span class="wordmark">LUKE DUBOIS</span>
+  <nav><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="index.html">Transit map</a></nav>
+</header>
+<main class="story">
+  <p class="kicker">Data story · Personal project</p>
+  <h1>Who does frequent transit reach in Vancouver, Washington?</h1>
+  <p class="lede">Four of C-TRAN's 29 routes run every 15 minutes or better on a typical weekday. Those four routes carry a third of all scheduled trips, and the neighborhoods within a half-mile walk of their stops are home to a large share of the Vancouver residents who depend on transit most. This page measures that reach, and who it leaves out.</p>
+
+  <p>I worked as a Long Range Planner for the City of Vancouver in 2024, on housing growth outreach tied to the Our Vancouver 2045 comprehensive plan update. A recurring question in that work was where new housing should go so people can actually get around without a car. Frequency is the difference between a bus that exists on a map and a bus you can build a day around, so I started there. This is a personal project built with public data, not an official C-TRAN or City of Vancouver product.</p>
+
+  <div class="bigstats">
+    <div><strong>42%</strong><span>of Vancouver residents live within a half mile of frequent service</span></div>
+    <div><strong>62%</strong><span>of the city's zero-vehicle households live within that same half mile</span></div>
+    <div><strong>64%</strong><span>of the city's jobs are within a half mile of frequent service</span></div>
+  </div>
+
+  <h2>Four routes do the heavy lifting</h2>
+  <p>The frequent network is small: The Vine on Fourth Plain (Route 50), The Vine on Mill Plain (Route 51), Route 60 to Delta Park, and Route 71 on Highway 99. Together they are 4 of 29 routes, 121 of 884 stops served on a typical weekday (14 percent), and 33.4 of 479.6 route miles (7 percent). But they run 576 of 1,773 scheduled weekday trips, just under a third of all service. Frequency concentrates service on a few corridors, which is exactly the tradeoff transit agencies make on purpose: depth on the busiest streets instead of thin coverage everywhere.</p>
+
+  <h2>How many people can walk to it?</h2>
+  <p>About 41,900 Vancouver residents, 21 percent of the city's roughly 195,700 people, live within a quarter mile of a frequent stop. Widen that to a half mile and it is about 82,500 people, 42 percent of the city. For comparison, 87 percent of residents live within a half mile of some bus stop. So coverage is broad, but frequent service reaches less than half the city even at a generous walking distance.</p>
+  <figure>
+    <img src="story-assets/chart-population-reach.png" alt="Bar chart: 41,890 residents within a quarter mile of frequent service, 82,538 within a half mile, 115,488 within a quarter mile of any route, 170,600 within a half mile of any route">
+    <figcaption>Residents within straight-line walksheds of C-TRAN stops, City of Vancouver. Population from ACS 2024 5-year block groups, allocated by areal interpolation. See methods below.</figcaption>
+  </figure>
+
+  <h2>The people near frequent service are the people who need it</h2>
+  <p>The half-mile frequent walkshed is not a random slice of Vancouver. Renters are 62 percent of households there, against 38 percent in the rest of the city. The poverty rate is 17.9 percent, against 10.7 percent elsewhere. And 9.9 percent of households near frequent service have no vehicle available, more than double the 4.6 percent rate in the rest of the city.</p>
+  <p>Put the other way around: the frequent network's half-mile walkshed covers 42 percent of the city's population, but 62 percent of its zero-vehicle households (about 3,500 of 5,600), 56 percent of its renter households, and 55 percent of residents below the poverty line. By that measure, the corridors C-TRAN invested in, Fourth Plain, Mill Plain, and Highway 99, are pointed at the right places.</p>
+  <figure>
+    <img src="story-assets/chart-who-lives-near.png" alt="Grouped bar chart comparing renters, poverty rate, and zero-vehicle households within a half mile of frequent service, in the rest of Vancouver, and citywide">
+    <figcaption>Household and poverty characteristics inside and outside the half-mile frequent walkshed. ACS 2024 5-year. *Poverty rate uses the population for whom poverty status is determined.</figcaption>
+  </figure>
+  <figure>
+    <img src="story-assets/map-frequent-walkshed.png" alt="Map of Vancouver, Washington showing the half-mile frequent transit walkshed outlined in gold over block groups shaded by zero-vehicle household share">
+    <figcaption>The frequent walkshed follows Fourth Plain, Mill Plain, downtown, and the Highway 99 corridor. Darker green block groups have higher shares of zero-vehicle households. The alignment is good but not complete: some high-need block groups sit outside the gold outline, particularly north and east of the corridors.</figcaption>
+  </figure>
+
+  <h2>Jobs are even more concentrated</h2>
+  <p>Employment clusters harder than housing. About 44,100 jobs, 42 percent of the city's roughly 105,400 jobs, are within a quarter mile of a frequent stop, and about 66,900 jobs, 64 percent, are within a half mile. A resident near frequent service can reach a majority of the city's jobs with one bus ride along the corridor, before any transfer. That is the practical case for pairing Our Vancouver 2045 housing growth with these corridors: homes near frequent service connect to where the jobs already are.</p>
+
+  <div class="callout">
+    <p><strong>The gap:</strong> about 113,200 Vancouver residents, 58 percent of the city, live outside the half-mile frequent walkshed, including roughly 2,100 zero-vehicle households and 12,000 residents below the poverty line. For them, the bus comes every 30 minutes at best, and on some routes far less often. The next frequency investment, whether the planned Vine on Highway 99 or added trips on a 30-minute route, is where that changes.</p>
+  </div>
+
+  <h2>The numbers</h2>
+  <table class="results">
+    <tr><th>Walkshed (City of Vancouver)</th><th>Residents</th><th>Share of city</th><th>Jobs</th><th>Share of city jobs</th></tr>
+    <tr><td>Frequent service, quarter mile</td><td>41,890</td><td>21.4%</td><td>44,107</td><td>41.8%</td></tr>
+    <tr><td>Frequent service, half mile</td><td>82,538</td><td>42.2%</td><td>66,935</td><td>63.5%</td></tr>
+    <tr><td>Any route, quarter mile</td><td>115,488</td><td>59.0%</td><td>86,366</td><td>81.9%</td></tr>
+    <tr><td>Any route, half mile</td><td>170,600</td><td>87.2%</td><td>100,732</td><td>95.5%</td></tr>
+    <tr><td>City total</td><td>195,726</td><td>100%</td><td>105,438</td><td>100%</td></tr>
+  </table>
+  <p class="fine">Population is an areal-interpolation estimate from ACS block groups, so treat the last digits as approximate. Jobs are LEHD LODES 2022 block counts assigned by block centroid. Full results: <a href="access-results.json">access-results.json</a>. Reproducible analysis: <a href="tools/frequent_access_analysis.py">frequent_access_analysis.py</a>.</p>
+
+  <p>Explore the network itself on the <a href="index.html">interactive transit map</a>, where routes are colored by frequency and each route popup shows trips, headways, span, and travel time.</p>
+
+  <section class="methods">
+    <h2>Methods and caveats</h2>
+    <p><strong>Frequent</strong> means a typical-weekday midday headway of 15 minutes or better, computed from C-TRAN's GTFS schedule feed (version 20260913-20270508). Four routes qualify: 050, 051, 060, and 071. Stop-to-route association comes from the same feed's stop_times for the typical weekday service pattern.</p>
+    <p><strong>Walksheds</strong> are straight-line quarter-mile and half-mile buffers around stops, not street-network walking routes. Real walks are longer where the street grid is sparse or barriers intervene, so these buffers overstate access somewhat, especially at the half-mile distance.</p>
+    <p><strong>Geography</strong> is the City of Vancouver limits (Census TIGER 2024 place boundary). Stops outside the city still contribute buffers where they overlap the city; people and jobs are counted only inside city limits. Frequent service to Delta Park and along Highway 99 north of the city serves many more people than this city-only frame shows.</p>
+    <p><strong>Population and households</strong> come from ACS 2024 5-year estimates (2020 to 2024) at the block group level, accessed through Census Reporter because the Census API now requires a key. Block groups intersecting the city (152 of them) were allocated by areal interpolation: each block group's counts are split in proportion to land area inside each walkshed. That assumes people are spread evenly across a block group, which is not true in detail. ACS block group estimates also carry large margins of error, so small differences between groups should not be over-read; the gaps reported here are large relative to that uncertainty.</p>
+    <p><strong>Poverty</strong> uses ACS table C17002, ratio of income to poverty level, summing the under-1.00 bands, because the detailed poverty table B17001 is not published at block group level. <strong>Zero-vehicle households</strong> sums owner and renter no-vehicle households from table B25044. <strong>Renters</strong> are from table B25003.</p>
+    <p><strong>Jobs</strong> are LEHD LODES8 Workplace Area Characteristics for 2022 (all jobs, primary jobs), assigned to walksheds by census block centroid. LODES lags a few years and counts jobs at the workplace block, so treat job shares as approximate.</p>
+    <p><strong>Route miles</strong> sum Clark County GIS route line lengths; shared corridors count once per route. <strong>Trip counts</strong> are scheduled typical-weekday trips from GTFS.</p>
+    <p>Data credits: C-TRAN GTFS feed and Clark County GIS public services (routes and stops, reproduced with permission from C-TRAN); U.S. Census Bureau TIGER 2024 geography and ACS 2024 5-year estimates via Census Reporter; LEHD LODES8. Personal project by Luke Dubois, not an official C-TRAN or City of Vancouver product.</p>
+  </section>
+</main>
+</body>
+</html>
