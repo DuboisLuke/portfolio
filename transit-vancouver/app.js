@@ -1,17 +1,17 @@
 /* Vancouver, WA transit map.
    Data: Clark County GIS public MapServer services (C-TRAN routes and stops,
-   reproduced with permission from C-TRAN). No API key or token required.
+   reproduced with permission from C-TRAN), downloaded 2026-12-18 and shipped
+   with the app as GeoJSON. The services send no CORS header, so the browser
+   cannot query them cross-origin; local copies avoid that and load faster.
    Basemap: OpenStreetMap tiles via WebTileLayer, so no Esri basemap key is needed. */
 require([
   "esri/Map",
   "esri/views/MapView",
-  "esri/layers/FeatureLayer",
+  "esri/layers/GeoJSONLayer",
   "esri/layers/WebTileLayer",
-  "esri/Basemap"
-], function (Map, MapView, FeatureLayer, WebTileLayer, Basemap) {
-
-  var ROUTES_URL = "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/CTranRoutes/MapServer/0";
-  var STOPS_URL = "https://gis.clark.wa.gov/arcgisfed/rest/services/ClarkView_Public/CTRANBusStops/MapServer/0";
+  "esri/Basemap",
+  "esri/geometry/Extent"
+], function (Map, MapView, GeoJSONLayer, WebTileLayer, Basemap, Extent) {
 
   // One color per route, cycled from a colorblind-aware categorical palette.
   var PALETTE = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e",
@@ -83,7 +83,7 @@ require([
 
   function routePopupContent(feature) {
     var a = feature.graphic.attributes;
-    var s = routeStats[a.LineAbbr];
+    var s = routeStats[String(a.LineAbbr)];
     if (!s) return "C-TRAN route " + a.LineAbbr + ", " + a.LineName + ".";
     var rows = [
       ["Weekday trips (both directions)", s.weekdayTrips],
@@ -100,10 +100,15 @@ require([
     return html;
   }
 
-  var routesLayer = new FeatureLayer({
-    url: ROUTES_URL,
+  // Fields are declared explicitly so LineAbbr stays a string: values are
+  // zero-padded ("002") and must match the route-stats.json keys.
+  var routesLayer = new GeoJSONLayer({
+    url: "data/routes.geojson",
     title: "C-TRAN routes",
-    outFields: ["LineAbbr", "LineName"],
+    fields: [
+      { name: "LineAbbr", type: "string" },
+      { name: "LineName", type: "string" }
+    ],
     renderer: routeColorRenderer,
     popupTemplate: {
       title: "Route {LineAbbr}: {LineName}",
@@ -111,10 +116,14 @@ require([
     }
   });
 
-  var stopsLayer = new FeatureLayer({
-    url: STOPS_URL,
+  var stopsLayer = new GeoJSONLayer({
+    url: "data/stops.geojson",
     title: "C-TRAN stops",
-    outFields: ["StopName", "StopType", "StopId"],
+    fields: [
+      { name: "StopName", type: "string" },
+      { name: "StopType", type: "string" },
+      { name: "StopId", type: "integer" }
+    ],
     minScale: 250000,
     renderer: {
       type: "unique-value",
@@ -161,6 +170,21 @@ require([
     popup: { dockEnabled: false }
   });
 
+  // Route filtering goes through the layer view (client-side), the
+  // GeoJSONLayer equivalent of a definition expression.
+  var routesLayerView = null;
+  var pendingWhere = null;
+  view.whenLayerView(routesLayer).then(function (layerView) {
+    routesLayerView = layerView;
+    if (pendingWhere !== null) layerView.filter = { where: pendingWhere };
+  });
+  function setRouteFilter(where) {
+    pendingWhere = where;
+    if (routesLayerView) {
+      routesLayerView.filter = where ? { where: where } : null;
+    }
+  }
+
   // Layer toggles
   document.getElementById("toggle-routes").addEventListener("change", function (e) {
     routesLayer.visible = e.target.checked;
@@ -184,51 +208,66 @@ require([
       applyColorMode();
     }).catch(function () { /* keep route colors if stats fail to load */ });
 
-  // Vine highlight: dim every other route via a definition expression swap.
+  // Vine highlight: show only the two Vine lines.
   document.getElementById("toggle-vine").addEventListener("change", function (e) {
     var select = document.getElementById("route-filter");
     if (e.target.checked) {
       select.value = "";
-      routesLayer.definitionExpression = "LineAbbr IN ('050','051')";
+      setRouteFilter("LineAbbr IN ('050','051')");
     } else {
-      routesLayer.definitionExpression = null;
+      setRouteFilter(null);
     }
   });
 
-  // Route filter, populated from the live service so names stay current.
+  // Route filter and counts, populated from the shipped GeoJSON so names
+  // and extents match exactly what the layer draws.
   var select = document.getElementById("route-filter");
-  routesLayer.queryFeatures({
-    where: "1=1",
-    outFields: ["LineAbbr", "LineName"],
-    returnGeometry: false,
-    orderByFields: ["LineAbbr"]
-  }).then(function (result) {
-    result.features.forEach(function (f) {
-      var a = f.attributes;
-      var opt = document.createElement("option");
-      opt.value = a.LineAbbr;
-      opt.textContent = "Route " + a.LineAbbr.replace(/^0+/, "") + ": " + a.LineName;
-      select.appendChild(opt);
-    });
-    document.getElementById("stat-routes").textContent = result.features.length;
-  }).catch(function () { /* keep the verified fallback count in the page */ });
+  var routeExtents = {};
+  function featureExtent(geometry) {
+    var xmin = Infinity, ymin = Infinity, xmax = -Infinity, ymax = -Infinity;
+    (function walk(coords) {
+      if (typeof coords[0] === "number") {
+        if (coords[0] < xmin) xmin = coords[0];
+        if (coords[0] > xmax) xmax = coords[0];
+        if (coords[1] < ymin) ymin = coords[1];
+        if (coords[1] > ymax) ymax = coords[1];
+      } else {
+        coords.forEach(walk);
+      }
+    })(geometry.coordinates);
+    return new Extent({ xmin: xmin, ymin: ymin, xmax: xmax, ymax: ymax,
+                        spatialReference: { wkid: 4326 } });
+  }
+  fetch("data/routes.geojson").then(function (r) { return r.json(); })
+    .then(function (data) {
+      var features = data.features.slice().sort(function (a, b) {
+        return String(a.properties.LineAbbr).localeCompare(String(b.properties.LineAbbr));
+      });
+      features.forEach(function (f) {
+        var a = f.properties;
+        var opt = document.createElement("option");
+        opt.value = a.LineAbbr;
+        opt.textContent = "Route " + String(a.LineAbbr).replace(/^0+/, "") + ": " + a.LineName;
+        select.appendChild(opt);
+        routeExtents[a.LineAbbr] = featureExtent(f.geometry);
+      });
+      document.getElementById("stat-routes").textContent = features.length;
+    }).catch(function () { /* keep the verified fallback count in the page */ });
 
-  stopsLayer.queryFeatureCount({ where: "1=1" }).then(function (count) {
-    document.getElementById("stat-stops").textContent = count;
-  }).catch(function () { /* keep the verified fallback count in the page */ });
+  fetch("data/stops.geojson").then(function (r) { return r.json(); })
+    .then(function (data) {
+      document.getElementById("stat-stops").textContent = data.features.length;
+    }).catch(function () { /* keep the verified fallback count in the page */ });
 
   select.addEventListener("change", function (e) {
     document.getElementById("toggle-vine").checked = false;
     if (!e.target.value) {
-      routesLayer.definitionExpression = null;
+      setRouteFilter(null);
       return;
     }
-    routesLayer.definitionExpression = "LineAbbr = '" + e.target.value + "'";
-    routesLayer.queryExtent({
-      where: routesLayer.definitionExpression
-    }).then(function (result) {
-      if (result.extent) view.goTo(result.extent.expand(1.15));
-    });
+    setRouteFilter("LineAbbr = '" + e.target.value + "'");
+    var extent = routeExtents[e.target.value];
+    if (extent) view.goTo(extent.expand(1.15));
   });
 
   document.getElementById("reset").addEventListener("click", function () {
@@ -240,7 +279,7 @@ require([
     applyColorMode();
     routesLayer.visible = true;
     stopsLayer.visible = true;
-    routesLayer.definitionExpression = null;
+    setRouteFilter(null);
     view.goTo(HOME);
   });
 });
