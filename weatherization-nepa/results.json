@@ -1,0 +1,308 @@
+{
+  "tracts": 248,
+  "population": 826784,
+  "eligible_households": 90935,
+  "below_poverty_households": 35009,
+  "median_burden_eligible": 12.8,
+  "p90_burden_eligible": 18.0,
+  "median_burden_all": 4.1,
+  "median_burden_below_poverty": 26.9,
+  "tracts_no_lead_estimate": 0,
+  "by_fpl": {
+    "0-100%": {
+      "households": 35008.8,
+      "avg_income": 8151.7,
+      "avg_cost": 2100.5,
+      "burden_pct": 25.8
+    },
+    "100-150%": {
+      "households": 27084.4,
+      "avg_income": 20136.0,
+      "avg_cost": 2379.9,
+      "burden_pct": 11.8
+    },
+    "150-200%": {
+      "households": 28841.4,
+      "avg_income": 30618.8,
+      "avg_cost": 2776.8,
+      "burden_pct": 9.1
+    },
+    "200-400%": {
+      "households": 99312.6,
+      "avg_income": 54976.9,
+      "avg_cost": 3157.2,
+      "burden_pct": 5.7
+    },
+    "400%+": {
+      "households": 135545.8,
+      "avg_income": 136225.4,
+      "avg_cost": 3551.9,
+      "burden_pct": 2.6
+    }
+  },
+  "counties": [
+    {
+      "county_name": "Lackawanna",
+      "tracts": 60,
+      "population": 216146,
+      "eligible_households": 25098.6,
+      "median_burden": 10.1,
+      "top25": 1
+    },
+    {
+      "county_name": "Luzerne",
+      "tracts": 101,
+      "population": 327675,
+      "eligible_households": 39685.3,
+      "median_burden": 12.2,
+      "top25": 12
+    },
+    {
+      "county_name": "Monroe",
+      "tracts": 51,
+      "population": 167515,
+      "eligible_households": 13670.3,
+      "median_burden": 15.4,
+      "top25": 8
+    },
+    {
+      "county_name": "Susquehanna",
+      "tracts": 12,
+      "population": 38219,
+      "eligible_households": 4272.7,
+      "median_burden": 15.4,
+      "top25": 2
+    },
+    {
+      "county_name": "Wayne",
+      "tracts": 17,
+      "population": 51262,
+      "eligible_households": 5552.2,
+      "median_burden": 16.5,
+      "top25": 1
+    },
+    {
+      "county_name": "Wyoming",
+      "tracts": 7,
+      "population": 25967,
+      "eligible_households": 2655.5,
+      "median_burden": 13.4,
+      "top25": 1
+    }
+  ],
+  "top15": [
+    {
+      "priority_rank": 1,
+      "tract_geoid": "42079216700",
+      "county_name": "Luzerne",
+      "place_label": "Freeland borough",
+      "priority_score": 89.7,
+      "eligible_energy_burden_pct": 17.9,
+      "pct_built_pre_1960": 74.8,
+      "pct_expensive_heat": 91.3,
+      "pct_renter": 49.6,
+      "lead_households_eligible": 548.4,
+      "population": 3837,
+      "median_household_income": 57833.0
+    },
+    {
+      "priority_rank": 2,
+      "tract_geoid": "42079215600",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 77.0,
+      "eligible_energy_burden_pct": 17.7,
+      "pct_built_pre_1960": 70.7,
+      "pct_expensive_heat": 72.9,
+      "pct_renter": 30.0,
+      "lead_households_eligible": 676.2,
+      "population": 4464,
+      "median_household_income": 57541.0
+    },
+    {
+      "priority_rank": 3,
+      "tract_geoid": "42079217900",
+      "county_name": "Luzerne",
+      "place_label": "West Hazleton borough",
+      "priority_score": 73.7,
+      "eligible_energy_burden_pct": 16.6,
+      "pct_built_pre_1960": 75.0,
+      "pct_expensive_heat": 37.2,
+      "pct_renter": 44.5,
+      "lead_households_eligible": 715.0,
+      "population": 5178,
+      "median_household_income": 34118.0
+    },
+    {
+      "priority_rank": 4,
+      "tract_geoid": "42089300320",
+      "county_name": "Monroe",
+      "place_label": "Monroe County (no place at tract center)",
+      "priority_score": 73.6,
+      "eligible_energy_burden_pct": 19.8,
+      "pct_built_pre_1960": 32.5,
+      "pct_expensive_heat": 83.6,
+      "pct_renter": 31.1,
+      "lead_households_eligible": 163.1,
+      "population": 1809,
+      "median_household_income": 114821.0
+    },
+    {
+      "priority_rank": 5,
+      "tract_geoid": "42079215000",
+      "county_name": "Luzerne",
+      "place_label": "Sugar Notch borough",
+      "priority_score": 72.2,
+      "eligible_energy_burden_pct": 16.4,
+      "pct_built_pre_1960": 72.1,
+      "pct_expensive_heat": 59.6,
+      "pct_renter": 36.8,
+      "lead_households_eligible": 183.6,
+      "population": 1465,
+      "median_household_income": 51974.0
+    },
+    {
+      "priority_rank": 6,
+      "tract_geoid": "42079215100",
+      "county_name": "Luzerne",
+      "place_label": "Ashley borough",
+      "priority_score": 72.1,
+      "eligible_energy_burden_pct": 17.5,
+      "pct_built_pre_1960": 73.4,
+      "pct_expensive_heat": 32.4,
+      "pct_renter": 32.3,
+      "lead_households_eligible": 515.7,
+      "population": 2602,
+      "median_household_income": 56500.0
+    },
+    {
+      "priority_rank": 7,
+      "tract_geoid": "42079213900",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 71.0,
+      "eligible_energy_burden_pct": 18.8,
+      "pct_built_pre_1960": 51.5,
+      "pct_expensive_heat": 80.4,
+      "pct_renter": 15.9,
+      "lead_households_eligible": 182.0,
+      "population": 1697,
+      "median_household_income": 80288.0
+    },
+    {
+      "priority_rank": 8,
+      "tract_geoid": "42079217200",
+      "county_name": "Luzerne",
+      "place_label": "Hazleton city",
+      "priority_score": 70.2,
+      "eligible_energy_burden_pct": 15.8,
+      "pct_built_pre_1960": 63.8,
+      "pct_expensive_heat": 46.9,
+      "pct_renter": 52.3,
+      "lead_households_eligible": 826.9,
+      "population": 3591,
+      "median_household_income": 37217.0
+    },
+    {
+      "priority_rank": 9,
+      "tract_geoid": "42079217001",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 70.0,
+      "eligible_energy_burden_pct": 19.4,
+      "pct_built_pre_1960": 52.0,
+      "pct_expensive_heat": 77.3,
+      "pct_renter": 13.2,
+      "lead_households_eligible": 396.0,
+      "population": 2669,
+      "median_household_income": 53511.0
+    },
+    {
+      "priority_rank": 10,
+      "tract_geoid": "42089300802",
+      "county_name": "Monroe",
+      "place_label": "Stroudsburg borough",
+      "priority_score": 69.4,
+      "eligible_energy_burden_pct": 12.6,
+      "pct_built_pre_1960": 81.1,
+      "pct_expensive_heat": 71.0,
+      "pct_renter": 78.8,
+      "lead_households_eligible": 279.8,
+      "population": 2856,
+      "median_household_income": 66300.0
+    },
+    {
+      "priority_rank": 11,
+      "tract_geoid": "42079216601",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 68.7,
+      "eligible_energy_burden_pct": 19.1,
+      "pct_built_pre_1960": 36.7,
+      "pct_expensive_heat": 79.4,
+      "pct_renter": 19.7,
+      "lead_households_eligible": 338.9,
+      "population": 3419,
+      "median_household_income": 79219.0
+    },
+    {
+      "priority_rank": 12,
+      "tract_geoid": "42079211203",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 67.6,
+      "eligible_energy_burden_pct": 20.5,
+      "pct_built_pre_1960": 29.1,
+      "pct_expensive_heat": 88.6,
+      "pct_renter": 8.1,
+      "lead_households_eligible": 127.8,
+      "population": 1744,
+      "median_household_income": 85824.0
+    },
+    {
+      "priority_rank": 13,
+      "tract_geoid": "42089300401",
+      "county_name": "Monroe",
+      "place_label": "Monroe County (no place at tract center)",
+      "priority_score": 67.3,
+      "eligible_energy_burden_pct": 19.9,
+      "pct_built_pre_1960": 12.2,
+      "pct_expensive_heat": 95.5,
+      "pct_renter": 19.9,
+      "lead_households_eligible": 358.1,
+      "population": 4146,
+      "median_household_income": 108571.0
+    },
+    {
+      "priority_rank": 14,
+      "tract_geoid": "42079215504",
+      "county_name": "Luzerne",
+      "place_label": "Luzerne County (no place at tract center)",
+      "priority_score": 66.9,
+      "eligible_energy_burden_pct": 20.5,
+      "pct_built_pre_1960": 31.6,
+      "pct_expensive_heat": 86.0,
+      "pct_renter": 7.1,
+      "lead_households_eligible": 260.6,
+      "population": 3896,
+      "median_household_income": 98397.0
+    },
+    {
+      "priority_rank": 15,
+      "tract_geoid": "42127961202",
+      "county_name": "Wayne",
+      "place_label": "Wayne County (no place at tract center)",
+      "priority_score": 66.7,
+      "eligible_energy_burden_pct": 23.3,
+      "pct_built_pre_1960": 21.8,
+      "pct_expensive_heat": 83.1,
+      "pct_renter": 17.6,
+      "lead_households_eligible": 175.1,
+      "population": 1192,
+      "median_household_income": 71250.0
+    }
+  ],
+  "top25_eligible_share_pct": 10.0,
+  "corr_burden_expensive_heat": 0.68,
+  "corr_burden_pre1960": -0.54
+}

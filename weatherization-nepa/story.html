@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold homes, high bills: where weatherization should go first in northeastern Pennsylvania | Luke Dubois</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body{display:block}
+  .story{max-width:820px;margin:0 auto;padding:36px 22px 64px}
+  .story h1{font-size:2.2rem;line-height:1.15;margin:.2em 0 .3em}
+  .story h2{font-size:1.35rem;margin:38px 0 10px}
+  .story p{font-size:1.06rem}
+  .lede{font-size:1.18rem;line-height:1.6}
+  .bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .bigstats div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+  .bigstats strong{display:block;font-size:1.7rem;color:var(--forest)}
+  .bigstats span{font-family:system-ui,sans-serif;font-size:.85rem;color:#555;line-height:1.4;display:block}
+  figure{margin:22px 0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
+  figcaption{font-family:system-ui,sans-serif;font-size:.88rem;color:#555;line-height:1.5;margin-top:8px}
+  .callout{background:#fff;border-left:4px solid var(--accent);padding:14px 18px;margin:22px 0}
+  .callout p{margin:0}
+  table.results{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.92rem;margin:16px 0}
+  table.results th,table.results td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+  table.results th:first-child,table.results td:first-child{text-align:left}
+  .fine{font-family:system-ui,sans-serif;font-size:.88rem;color:#555}
+  @media(max-width:640px){.bigstats{grid-template-columns:1fr}.story h1{font-size:1.7rem}
+    table.results{font-size:.8rem}table.results th,table.results td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <span class="wordmark">LUKE DUBOIS</span>
+  <nav><a href="../index.html">Home</a><a href="../projects.html">Projects</a></nav>
+</header>
+<main class="story">
+  <p class="kicker">Data story · Personal project</p>
+  <h1>Cold homes, high bills</h1>
+  <p class="lede">In northeastern Pennsylvania, a household at or below twice the poverty line typically spends about 13 percent of its income on energy, and the poorest households spend about 26 percent. That is the energy burden, and it is not spread evenly across the region. This page maps where it concentrates across six counties, and ranks the census tracts where weatherization, LIHEAP outreach, and heat-pump programs would reach the most strained households first.</p>
+
+  <p>Pennsylvania runs the federal Weatherization Assistance Program through the Department of Community and Economic Development. Households at or below 200 percent of the federal poverty guidelines qualify, services are free, and DCED gives priority to elderly residents, people with disabilities, families with children, and households with high energy use or burden. Local agencies do the work and take the applications. What a map like this can add is a targeting layer: with roughly 91,000 eligible households across Lackawanna, Luzerne, Monroe, Susquehanna, Wyoming, and Wayne counties, outreach cannot knock on every door at once. This is a personal project built with public data, not an official DCED or county product.</p>
+
+  <div class="bigstats">
+    <div><strong>12.8%</strong><span>median energy burden for weatherization-eligible households, by tract; the median tract overall is 4.1%</span></div>
+    <div><strong>25.6%</strong><span>energy burden for households below the poverty line, against 2.6% above 400% of poverty</span></div>
+    <div><strong>91,000</strong><span>households at or below 200% of poverty across the six counties, about 35,000 of them below the poverty line</span></div>
+  </div>
+
+  <h2>The burden falls hardest at the bottom</h2>
+  <p>Energy burden is simple arithmetic with a cruel slope. Across the six counties, households below the poverty line average about $8,200 a year in income and about $2,100 in modeled energy costs. Households above 400 percent of poverty average about $136,500 in income and about $3,500 in energy costs. Richer households spend more dollars on energy and a far smaller share of what they earn. The eligible population, everyone at or below 200 percent of poverty, sits in between at a 12.8 percent median tract burden, with the top tenth of tracts at 18 percent or more.</p>
+  <figure>
+    <img src="story-assets/chart-burden-by-income.png" alt="Bar chart of energy burden by income bracket in six northeastern Pennsylvania counties: 25.6 percent below the poverty line, 11.8 percent at 100 to 150 percent of poverty, 9.0 percent at 150 to 200 percent, 5.7 percent at 200 to 400 percent, and 2.6 percent above 400 percent">
+    <figcaption>Modeled energy cost as a share of income, DOE LEAD Tool 2022 update, aggregated over all 248 tracts in the six counties. The first three bars are the weatherization-eligible population.</figcaption>
+  </figure>
+  <p>Geography sharpens the picture. The highest eligible-household burdens are mostly not in Scranton and Wilkes-Barre. They are in Wayne, Monroe, and Susquehanna counties, where the median tract burden runs 15 to 17 percent, against about 11 percent in Lackawanna County. The common thread is heating fuel. Where homes burn oil, propane, or electricity for heat, bills run high. Where utility gas reaches, mostly the older valley cities and boroughs, bills run lower even when incomes are low.</p>
+  <figure>
+    <img src="story-assets/map-energy-burden.png" alt="Choropleth map of 248 census tracts in six northeastern Pennsylvania counties shaded by energy burden for weatherization-eligible households, darkest in Wayne, Monroe, and Susquehanna counties and palest around Scranton">
+    <figcaption>Energy burden for households at or below 200 percent of poverty, by census tract. DOE LEAD Tool 2022 update. County medians: Wayne 16.5 percent, Monroe and Susquehanna 15.4, Wyoming 13.0, Luzerne 12.2, Lackawanna 10.1.</figcaption>
+  </figure>
+
+  <h2>Fuel, not just age</h2>
+  <p>I expected housing age to be the main driver. It is not, at least not for the bill itself. Across tracts, eligible-household burden correlates at 0.68 with the share of homes heated by oil, propane, or electricity, and at -0.54 with the share built before 1960. The oldest housing in the region is concentrated in the gas-served valley, so old and expensive-to-heat are partly different places. That does not make age irrelevant. A pre-1960 home is where insulation, air sealing, and a heating system swap have the most to work with, and it is where a weatherization crew finds the biggest savings per visit. But a targeting map that only chased old housing would miss the rural tracts where the burden is worst.</p>
+  <figure>
+    <img src="story-assets/chart-burden-vs-fuel.png" alt="Scatter chart of 248 tracts: share of homes heated with oil, propane, or electricity on the horizontal axis, eligible-household energy burden on the vertical, points colored by county and sized by eligible households, rising clearly to the right">
+    <figcaption>Each point is a census tract, sized by eligible households. Heating fuel from ACS 2024 5-year estimates, burden from the LEAD Tool. The split is visible: gas-served tracts cluster at lower burden on the left, delivered-fuel and electric tracts at higher burden on the right.</figcaption>
+  </figure>
+  <figure>
+    <img src="story-assets/map-expensive-heat.png" alt="Choropleth map of the share of homes heated with oil, propane, or electricity by tract, darkest in the rural northern and eastern counties, palest in the Wyoming and Lackawanna valleys">
+    <figcaption>Share of occupied homes heated with fuel oil, bottled gas, or electricity, ACS 2024. Utility gas is the cheaper alternative, and it mostly follows the valleys and the older boroughs.</figcaption>
+  </figure>
+  <figure>
+    <img src="story-assets/map-pre1960.png" alt="Choropleth map of the share of housing built before 1960 by tract, darkest in Scranton, Wilkes-Barre, Hazleton, and the older boroughs">
+    <figcaption>Share of housing units built before 1960, ACS 2024. This is the weatherization opportunity map: where the building shell itself is the problem.</figcaption>
+  </figure>
+
+  <h2>Where to knock first</h2>
+  <p>To turn the layers into a shortlist, I scored every tract on four percentile ranks across the 248 tracts: eligible-household energy burden at 40 percent of the score, pre-1960 housing at 25, expensive heating fuel at 20, and renter share at 15. Renters are in the score because they cannot weatherize a home they do not own, so reaching them takes deliberate outreach and landlord engagement. The weights are a stated choice, shown here so anyone can reweight them; they are not a statistical finding.</p>
+  <figure>
+    <img src="story-assets/map-priority-score.png" alt="Choropleth map of weatherization priority score by tract, darkest in southern Luzerne County around Hazleton and Freeland, parts of Monroe County, and scattered rural tracts in the northern counties">
+    <figcaption>Priority score, 0 to 100. Southern Luzerne County and parts of Monroe County score highest, combining burden with old housing or expensive fuel. Lackawanna County scores lowest on this blend because gas heat holds burdens down, which is not the same as having no need.</figcaption>
+  </figure>
+  <p>The top of the list is a study in both profiles at once. Freeland borough, the top tract, has everything: 75 percent of homes built before 1960, 91 percent on expensive heat, half of households renting, and a 17.9 percent eligible burden. West Hazleton, Sugar Notch, Ashley, and Hazleton are the old-housing profile, boroughs and small cities where the shell is the story. The Monroe County tracts near Pocono Pines and Mount Pocono are the fuel profile, newer homes on electric and propane heat with burdens near 20 percent. Stroudsburg makes the list on age and renters, 81 percent pre-1960 and 79 percent renter. The top 25 tracts together hold about 10 percent of the region's eligible households, roughly 9,100 households, which is a plausible first outreach wave rather than a rounding error.</p>
+  <table class="results">
+    <tr><th>Priority tract</th><th>Score</th><th>Burden</th><th>Pre-1960</th><th>Expensive heat</th><th>Renters</th><th>Eligible households</th></tr>
+    <tr><td>1. Freeland borough, Luzerne County</td><td>89.7</td><td>17.9%</td><td>75%</td><td>91%</td><td>50%</td><td>548</td></tr>
+    <tr><td>2. Near Wanamie, Luzerne County</td><td>77.0</td><td>17.7%</td><td>71%</td><td>73%</td><td>30%</td><td>676</td></tr>
+    <tr><td>3. West Hazleton borough, Luzerne County</td><td>73.7</td><td>16.6%</td><td>75%</td><td>37%</td><td>44%</td><td>715</td></tr>
+    <tr><td>4. Near Pocono Pines, Monroe County</td><td>73.6</td><td>19.8%</td><td>32%</td><td>84%</td><td>31%</td><td>163</td></tr>
+    <tr><td>5. Sugar Notch borough, Luzerne County</td><td>72.2</td><td>16.4%</td><td>72%</td><td>60%</td><td>37%</td><td>184</td></tr>
+    <tr><td>6. Ashley borough, Luzerne County</td><td>72.1</td><td>17.5%</td><td>73%</td><td>32%</td><td>32%</td><td>516</td></tr>
+    <tr><td>7. Near West Nanticoke, Luzerne County</td><td>71.0</td><td>18.8%</td><td>52%</td><td>80%</td><td>16%</td><td>182</td></tr>
+    <tr><td>8. Hazleton city, Luzerne County</td><td>70.2</td><td>15.8%</td><td>64%</td><td>47%</td><td>52%</td><td>827</td></tr>
+    <tr><td>9. Near West Hazleton, Luzerne County</td><td>70.0</td><td>19.4%</td><td>52%</td><td>77%</td><td>13%</td><td>396</td></tr>
+    <tr><td>10. Stroudsburg borough, Monroe County</td><td>69.4</td><td>12.6%</td><td>81%</td><td>71%</td><td>79%</td><td>280</td></tr>
+  </table>
+  <p class="fine">Tracts are named for the place covering the tract center, or the nearest place for rural tracts. Eligible households are LEAD modeled counts at or below 200 percent of poverty. Full results: <a href="results.json">results.json</a>. Tract-level data: <a href="data/mart_tract_priority.csv">mart_tract_priority.csv</a>.</p>
+
+  <div class="callout">
+    <p><strong>The planning point:</strong> northeastern Pennsylvania has two weatherization problems wearing one name. In the old boroughs, the building shell wastes heat that gas makes merely expensive. In the rural counties, the fuel itself is the bill, and insulation alone will not fix an oil or propane price. Outreach, audits, and heat-pump incentives should be aimed differently at each, and a single ranked list with stated weights is a defensible place to start the conversation.</p>
+  </div>
+
+  <h2>Built with dbt, on purpose</h2>
+  <p>This project doubles as a data engineering exercise. The raw LEAD and ACS extracts land as files, then a dbt project on DuckDB models them in layers: staging models clean and rename each source, intermediate models compute tract burden and housing shares, and marts produce the priority score and a county summary. Schema tests check uniqueness, accepted county and income-bracket values, and relationships between models, and two singular tests guard the score range and burden plausibility. The build runs 6 models and 20 tests, all passing, and dbt generates the lineage documentation. I am partway through DataCamp's dbt Fundamentals track, so this is a personal project to learn the tool on real public data, not production dbt work. The <a href="story-assets/dbt-docs.html">generated dbt documentation</a> shows the model graph.</p>
+
+  <section class="methods">
+    <h2>Methods and caveats</h2>
+    <p><strong>Energy burden</strong> comes from the U.S. Department of Energy Low-Income Energy Affordability Data (LEAD) Tool, 2022 update, Pennsylvania census tract file by federal poverty line bracket, downloaded from OpenEI. LEAD is built from ACS 5-year 2018 to 2022 microdata calibrated to Energy Information Administration utility data. These are modeled estimates, not meter readings or bills. A tract burden is total modeled energy cost over total income for the group, the LEAD convention, so it describes the group average, not any individual household. Eligible means the three brackets at or below 200 percent of poverty, matching Pennsylvania Weatherization Assistance Program eligibility as DCED states it. Household counts are weighted modeled counts and will not match a program waitlist.</p>
+    <p><strong>Housing and tenure</strong> come from ACS 2024 5-year estimates (2020 to 2024) at the tract level, from the Census Bureau table-based summary files: year built (B25034), heating fuel (B25040), tenure (B25003), median household income (B19013), gross rent as a share of income (B25070), and population (B01003). Expensive heat means fuel oil, bottled or tank gas, or electricity. ACS tract estimates carry margins of error, larger in the rural counties where tracts hold few households; small differences between neighboring tracts should not be over-read. Tract boundaries are TIGER/Line 2024. The study area is 248 tracts and about 827,000 people.</p>
+    <p><strong>Priority score</strong> weights percentile ranks across the 248 tracts: burden 40, pre-1960 housing 25, expensive heat 20, renter share 15. Equal or different weights would reorder the middle of the list; the top tracts score high on several components at once and are more robust to reweighting. The score ranks places for outreach, not households for service. DCED priority categories such as elderly residents, disability, and families with children are not in this score, because the goal here is geographic targeting to complement household-level priority, not replace it. Correlations reported are Pearson correlations across tracts and describe association, not causation.</p>
+    <p>Data credits: U.S. Department of Energy LEAD Tool 2022 update via OpenEI; U.S. Census Bureau ACS 2024 5-year estimates and TIGER/Line 2024 geography; Pennsylvania DCED Weatherization Assistance Program eligibility and priority rules. Personal project by Luke Dubois, not an official DCED, county, or agency product. If your household might qualify for weatherization, your local weatherization agency is the place to apply.</p>
+  </section>
+</main>
+</body>
+</html>
