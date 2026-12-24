@@ -1,0 +1,225 @@
+{
+  "geography": "City of Scranton, PA (TIGER 2024 place 4269000); block groups intersecting city, clipped to city limits",
+  "block_groups": 69,
+  "scenes": [
+    {
+      "id": "LC09_L2SP_015031_20230831_02_T1",
+      "date": "2023-08-31",
+      "platform": "landsat-9",
+      "cloud_cover_pct": 0.1,
+      "valid_pixel_share_in_grid": 0.987
+    },
+    {
+      "id": "LC08_L2SP_015031_20220703_02_T1",
+      "date": "2022-07-03",
+      "platform": "landsat-8",
+      "cloud_cover_pct": 0.1,
+      "valid_pixel_share_in_grid": 0.978
+    },
+    {
+      "id": "LC09_L2SP_015031_20220812_02_T1",
+      "date": "2022-08-12",
+      "platform": "landsat-9",
+      "cloud_cover_pct": 0.3,
+      "valid_pixel_share_in_grid": 0.948
+    },
+    {
+      "id": "LC09_L2SP_015031_20250804_02_T1",
+      "date": "2025-08-04",
+      "platform": "landsat-9",
+      "cloud_cover_pct": 0.4,
+      "valid_pixel_share_in_grid": 0.992
+    },
+    {
+      "id": "LC08_L2SP_015031_20230604_02_T1",
+      "date": "2023-06-04",
+      "platform": "landsat-8",
+      "cloud_cover_pct": 2.7,
+      "valid_pixel_share_in_grid": 0.989
+    },
+    {
+      "id": "LC08_L2SP_015031_20240825_02_T1",
+      "date": "2024-08-25",
+      "platform": "landsat-8",
+      "cloud_cover_pct": 3.6,
+      "valid_pixel_share_in_grid": 0.99
+    }
+  ],
+  "lst_method": "Median composite of clear June-August Landsat 8/9 Collection 2 Level-2 ST_B10, cloud/shadow masked with QA_PIXEL; block group means of pixels inside city limits",
+  "canopy_source": "NLCD 2023 Tree Canopy Cover percent (USGS/USDA Forest Service), public COG mirror; MRLC direct services unreachable from build network",
+  "acs_source": "ACS 2024 5-year block groups via Census Reporter; counts allocated to city portion by areal interpolation",
+  "city": {
+    "block_groups": 69,
+    "pop_city_alloc": 76033,
+    "renter_share": 0.5013,
+    "pov_rate": 0.2296,
+    "age65_share": 0.1901,
+    "zero_veh_share": 0.1424,
+    "canopy_pct_popw": 29.9,
+    "lst_f_popw": 98.6,
+    "med_inc_median_bg": 50583
+  },
+  "hottest_quartile": {
+    "block_groups": 18,
+    "pop_city_alloc": 17577,
+    "renter_share": 0.6832,
+    "pov_rate": 0.3333,
+    "age65_share": 0.1923,
+    "zero_veh_share": 0.2237,
+    "canopy_pct_popw": 20.0,
+    "lst_f_popw": 104.7,
+    "med_inc_median_bg": 44526
+  },
+  "rest_of_city": {
+    "block_groups": 51,
+    "pop_city_alloc": 58456,
+    "renter_share": 0.442,
+    "pov_rate": 0.1986,
+    "age65_share": 0.1894,
+    "zero_veh_share": 0.1158,
+    "canopy_pct_popw": 32.9,
+    "lst_f_popw": 96.8,
+    "med_inc_median_bg": 58398
+  },
+  "coolest_quartile": {
+    "block_groups": 18,
+    "pop_city_alloc": 20923,
+    "renter_share": 0.3686,
+    "pov_rate": 0.2059,
+    "age65_share": 0.2474,
+    "zero_veh_share": 0.093,
+    "canopy_pct_popw": 47.1,
+    "lst_f_popw": 90.3,
+    "med_inc_median_bg": 57830
+  },
+  "lst_f_quartiles_bg": {
+    "q25": 96.2,
+    "median": 100.5,
+    "q75": 102.9,
+    "min": 77.8,
+    "max": 108.0
+  },
+  "correlations": {
+    "lst_vs_canopy_pearson": -0.942,
+    "lst_vs_canopy_spearman": -0.836,
+    "lst_vs_median_income_pearson": -0.357,
+    "lst_vs_renter_share_pearson": 0.419,
+    "lst_vs_poverty_pearson": 0.247,
+    "canopy_vs_ndvi_pearson": 0.836
+  },
+  "priority_block_groups": [
+    {
+      "geoid": "420691002001",
+      "tract": "100200",
+      "block_group": "1",
+      "area": "Downtown and immediate surroundings",
+      "lst_f": 108.0,
+      "canopy_pct": 13.1,
+      "pop_city_alloc": 951,
+      "renter_share": 1.0,
+      "pov_rate": 0.632,
+      "age65_share": 0.417,
+      "med_inc": 14483.0,
+      "score": 1.0
+    },
+    {
+      "geoid": "420691026003",
+      "tract": "102600",
+      "block_group": "3",
+      "area": "About 0.8 miles south of downtown",
+      "lst_f": 104.6,
+      "canopy_pct": 14.5,
+      "pop_city_alloc": 575,
+      "renter_share": 0.849,
+      "pov_rate": 0.294,
+      "age65_share": 0.19,
+      "med_inc": 45071.0,
+      "score": 0.937
+    },
+    {
+      "geoid": "420691025003",
+      "tract": "102500",
+      "block_group": "3",
+      "area": "About 0.7 miles south of downtown",
+      "lst_f": 103.3,
+      "canopy_pct": 16.2,
+      "pop_city_alloc": 443,
+      "renter_share": 0.872,
+      "pov_rate": 0.713,
+      "age65_share": 0.122,
+      "med_inc": 22950.0,
+      "score": 0.893
+    },
+    {
+      "geoid": "420691002002",
+      "tract": "100200",
+      "block_group": "2",
+      "area": "Downtown and immediate surroundings",
+      "lst_f": 107.5,
+      "canopy_pct": 22.0,
+      "pop_city_alloc": 1978,
+      "renter_share": 0.959,
+      "pov_rate": 0.405,
+      "age65_share": 0.244,
+      "med_inc": 24583.0,
+      "score": 0.874
+    },
+    {
+      "geoid": "420691026001",
+      "tract": "102600",
+      "block_group": "1",
+      "area": "About 0.9 miles south of downtown",
+      "lst_f": 103.5,
+      "canopy_pct": 16.4,
+      "pop_city_alloc": 424,
+      "renter_share": 0.424,
+      "pov_rate": 0.205,
+      "age65_share": 0.219,
+      "med_inc": 51938.0,
+      "score": 0.849
+    },
+    {
+      "geoid": "420691016002",
+      "tract": "101600",
+      "block_group": "2",
+      "area": "About 1.0 miles northwest of downtown",
+      "lst_f": 106.0,
+      "canopy_pct": 17.3,
+      "pop_city_alloc": 1025,
+      "renter_share": 0.41,
+      "pov_rate": 0.342,
+      "age65_share": 0.241,
+      "med_inc": 37936.0,
+      "score": 0.849
+    },
+    {
+      "geoid": "420691020002",
+      "tract": "102000",
+      "block_group": "2",
+      "area": "About 1.2 miles west of downtown",
+      "lst_f": 106.7,
+      "canopy_pct": 15.7,
+      "pop_city_alloc": 919,
+      "renter_share": 0.687,
+      "pov_rate": 0.213,
+      "age65_share": 0.175,
+      "med_inc": 57034.0,
+      "score": 0.834
+    },
+    {
+      "geoid": "420691021001",
+      "tract": "102100",
+      "block_group": "1",
+      "area": "About 1.3 miles west of downtown",
+      "lst_f": 103.3,
+      "canopy_pct": 19.4,
+      "pop_city_alloc": 1094,
+      "renter_share": 0.627,
+      "pov_rate": 0.234,
+      "age65_share": 0.133,
+      "med_inc": 29514.0,
+      "score": 0.806
+    }
+  ],
+  "priority_method": "Mean of percentile ranks: heat, low canopy, vulnerability (mean percentile of renter share, poverty rate, share 65+, zero-vehicle share); equal thirds"
+}

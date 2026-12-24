@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where heat, canopy, and rent collide in Scranton | Luke Dubois</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body{display:block}
+  .story{max-width:820px;margin:0 auto;padding:36px 22px 64px}
+  .story h1{font-size:2.2rem;line-height:1.15;margin:.2em 0 .3em}
+  .story h2{font-size:1.35rem;margin:38px 0 10px}
+  .story p{font-size:1.06rem}
+  .lede{font-size:1.18rem;line-height:1.6}
+  .bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .bigstats div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+  .bigstats strong{display:block;font-size:1.7rem;color:var(--forest)}
+  .bigstats span{font-family:system-ui,sans-serif;font-size:.85rem;color:#555;line-height:1.4;display:block}
+  figure{margin:22px 0}
+  figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
+  figcaption{font-family:system-ui,sans-serif;font-size:.88rem;color:#555;line-height:1.5;margin-top:8px}
+  .callout{background:#fff;border-left:4px solid var(--accent);padding:14px 18px;margin:22px 0}
+  .callout p{margin:0}
+  table.results{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.92rem;margin:16px 0}
+  table.results th,table.results td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+  table.results th:first-child,table.results td:first-child{text-align:left}
+  table.results th{color:var(--forest)}
+  .methods{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.6;color:#444}
+  .methods h2{font-family:Georgia,serif}
+  .fine{font-family:system-ui,sans-serif;font-size:.88rem;color:#555}
+  @media(max-width:640px){.bigstats{grid-template-columns:1fr}.story h1{font-size:1.7rem}
+    table.results{font-size:.8rem}table.results th,table.results td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <span class="wordmark">LUKE DUBOIS</span>
+  <nav><a href="../index.html">Home</a><a href="../projects.html">Projects</a></nav>
+</header>
+<main class="story">
+  <p class="kicker">Data story · Personal project</p>
+  <h1>Where heat, canopy, and rent collide in Scranton</h1>
+  <p class="lede">On a clear summer morning, the ground itself in downtown Scranton runs about 14 degrees hotter than in the city's coolest neighborhoods. The hottest block groups are also the least shaded, and the people who live in them are far more likely to rent, to live below the poverty line, and to have no car. This page maps that overlap, and shortlists where new trees would do the most good.</p>
+
+  <p>I serve as a Community Representative Alternate for the City of Scranton on the Scranton Abington Region Comprehensive Plan, the long-range plan now being rewritten for the city and its neighboring communities. Heat rarely headlines a comprehensive plan in northeastern Pennsylvania, but summers are warming, the city's housing stock is old, and tree canopy is one of the few cooling tools a plan can actually direct. So I measured it. This is a personal project built with public data, not an official City of Scranton or Scranton Abington Planning Association product.</p>
+
+  <div class="bigstats">
+    <div><strong>104.7&deg;F</strong><span>average summer surface temperature where the hottest quarter of block groups live, population weighted</span></div>
+    <div><strong>20% vs 47%</strong><span>tree canopy cover in the hottest versus coolest quartile of block groups, population weighted</span></div>
+    <div><strong>68% renters</strong><span>in the hottest block groups, against 44% in the rest of Scranton</span></div>
+  </div>
+
+  <h2>Heat follows the missing trees</h2>
+  <p>I built a summer heat layer from six clear Landsat 8 and 9 scenes from June through August, 2022 to 2025, taking the median land surface temperature at each 30-meter pixel, then averaged it within each of the 69 census block groups that make up the city. Block group averages range from 77.8&deg;F in the heavily forested south end of the city to 108.0&deg;F downtown. The middle half of block groups sit between 96.2 and 102.9&deg;F, so the everyday spread across neighborhoods is roughly 7 degrees, with downtown and the dense west and south sides at the top.</p>
+  <figure>
+    <img src="story-assets/map-heat.png" alt="Choropleth map of Scranton block groups shaded by mean summer land surface temperature, hottest downtown and to the west and south, coolest at the forested edges; eight priority block groups outlined in black">
+    <figcaption>Mean summer land surface temperature by block group, median of six clear Landsat scenes, 2022 to 2025. Surface temperature is how hot the ground and rooftops are, not the air temperature in a weather report. Black outlines are the eight priority block groups shortlisted below. Color scale starts at 85&deg;F so differences among built-up neighborhoods are visible.</figcaption>
+  </figure>
+  <p>Tree canopy explains most of the pattern. Across block groups, canopy cover and surface temperature correlate at -0.94, about as tight as neighborhood data gets. The fitted relationship is roughly 4.3&deg;F cooler for every additional 10 percentage points of canopy. That is an association across neighborhoods, not a promise for any single planting, and canopy also tracks with elevation, lot size, and how much pavement a neighborhood has. But the direction is not subtle, and it matches what the canopy map shows: the coolest parts of Scranton are the wooded edges, and the hottest are the dense, paved core.</p>
+  <figure>
+    <img src="story-assets/chart-heat-canopy.png" alt="Scatter chart of 69 Scranton block groups: tree canopy cover on the horizontal axis, mean summer surface temperature on the vertical, points colored by renter share, with a downward trend line">
+    <figcaption>Each point is a block group. Darker points have more renter households, and they cluster in the hot, low-canopy corner. Canopy is NLCD 2023 tree canopy cover.</figcaption>
+  </figure>
+  <figure>
+    <img src="story-assets/map-canopy.png" alt="Choropleth map of Scranton block groups shaded by NLCD 2023 tree canopy cover, darkest green at the forested north, east, and south edges, palest downtown">
+    <figcaption>NLCD 2023 tree canopy cover by block group. The population-weighted city average is about 30 percent, but that average hides the split: about 20 percent where the hottest neighborhoods are, about 47 percent in the coolest quartile.</figcaption>
+  </figure>
+
+  <h2>Who lives with the heat</h2>
+  <p>About 17,600 Scranton residents, 23 percent of the city's roughly 76,000 people, live in the hottest quartile of block groups, where the population-weighted surface temperature averages 104.7&deg;F against 96.8&deg;F in the rest of the city. Those neighborhoods look different on every vulnerability measure I checked. Renters are 68.3 percent of households there, against 44.2 percent elsewhere. The poverty rate is 33.3 percent, against 19.9 percent. Households with no vehicle available are 22.4 percent, nearly double the 11.6 percent elsewhere, which matters on a dangerous heat day when getting to a cooling center or a store means walking or waiting for a bus. The median block group median household income is about $44,500 in the hottest quartile, against about $58,400 in the rest of the city. The one measure that does not split is age: residents 65 and older are about 19 percent in both, because some of Scranton's coolest, leafiest block groups are also its oldest.</p>
+  <figure>
+    <img src="story-assets/chart-who-lives-hot.png" alt="Grouped bar chart comparing the hottest quartile of Scranton block groups with the rest of the city: renters 68.3 versus 44.2 percent, poverty 33.3 versus 19.9, age 65 plus 19.2 versus 18.9, zero-vehicle households 22.4 versus 11.6">
+    <figcaption>ACS 2024 5-year estimates, allocated to the city portion of each block group. Hottest quartile means the 18 block groups with the highest mean summer surface temperature.</figcaption>
+  </figure>
+  <p>Renters deserve a specific mention in any planting plan. A homeowner can plant a tree; a renter usually cannot, and the landlord who could does not pay the summer electric bill or sleep in the hot apartment. Where 68 percent of households rent, canopy is a public investment problem, not a yard-by-yard one. Street trees, park plantings, and shade at bus stops and schoolyards are the tools that reach renters.</p>
+
+  <h2>Where to plant first</h2>
+  <p>To turn the maps into a shortlist, I scored every block group on three equal parts: how hot it is, how little canopy it has, and how vulnerable its residents are, with vulnerability itself averaging renter share, poverty rate, share of residents 65 and older, and zero-vehicle share. Each part is a percentile rank across the city's 69 block groups, so the score is transparent and easy to reweight. The top eight cluster downtown and just south and west of it, all between 103 and 108&deg;F with canopy under 22 percent.</p>
+  <table class="results">
+    <tr><th>Priority block group</th><th>Heat (&deg;F)</th><th>Canopy</th><th>Residents</th><th>Renters</th><th>Poverty</th></tr>
+    <tr><td>Downtown (tract 1002, BG 1)</td><td>108.0</td><td>13.1%</td><td>951</td><td>100%</td><td>63.2%</td></tr>
+    <tr><td>0.8 mi south of downtown (tract 1026, BG 3)</td><td>104.6</td><td>14.5%</td><td>575</td><td>84.9%</td><td>29.4%</td></tr>
+    <tr><td>0.7 mi south of downtown (tract 1025, BG 3)</td><td>103.3</td><td>16.2%</td><td>443</td><td>87.2%</td><td>71.3%</td></tr>
+    <tr><td>Downtown (tract 1002, BG 2)</td><td>107.5</td><td>22.0%</td><td>1,978</td><td>95.9%</td><td>40.5%</td></tr>
+    <tr><td>0.9 mi south of downtown (tract 1026, BG 1)</td><td>103.5</td><td>16.4%</td><td>424</td><td>42.4%</td><td>20.5%</td></tr>
+    <tr><td>1.0 mi northwest of downtown (tract 1016, BG 2)</td><td>106.0</td><td>17.3%</td><td>1,025</td><td>41.0%</td><td>34.2%</td></tr>
+    <tr><td>1.2 mi west of downtown (tract 1020, BG 2)</td><td>106.7</td><td>15.7%</td><td>919</td><td>68.7%</td><td>21.3%</td></tr>
+    <tr><td>1.3 mi west of downtown (tract 1021, BG 1)</td><td>103.3</td><td>19.4%</td><td>1,094</td><td>62.7%</td><td>23.4%</td></tr>
+  </table>
+  <p class="fine">Resident counts are areal-interpolation estimates for the city portion of each block group. Downtown percentages reflect a small, dense, largely rental population and carry wide ACS margins of error. Full results: <a href="heat-results.json">heat-results.json</a>. Reproducible analysis: <a href="tools/scranton_heat_analysis.py">scranton_heat_analysis.py</a>.</p>
+
+  <div class="callout">
+    <p><strong>The planning point:</strong> Scranton's heat burden is not evenly spread, and neither is its canopy. A comprehensive plan that sets a citywide canopy target without a neighborhood priority list will tend to plant where planting is easy, which is where the trees already are. The eight block groups above, home to about 7,400 people, are where street trees, park shade, and bus stop shelters buy the most cooling per dollar.</p>
+  </div>
+
+  <section class="methods">
+    <h2>Methods and caveats</h2>
+    <p><strong>Heat</strong> is land surface temperature from Landsat 8 and 9 Collection 2 Level-2 surface temperature (band ST_B10), accessed through Microsoft Planetary Computer. I used the six clearest June to August scenes from 2022 to 2025 covering Scranton (path 15, row 31; scene cloud cover 0.1 to 3.6 percent; dates 2022-07-03, 2022-08-12, 2023-06-04, 2023-08-31, 2024-08-25, 2025-08-04), masked clouds and cloud shadows with the QA_PIXEL band, and took the per-pixel median. Landsat passes mid-morning, so these are late-morning surface temperatures on clear summer days, not afternoon peaks and not air temperature. Surfaces run hotter than air, especially pavement and rooftops, which is why values exceed 100&deg;F. The comparison across neighborhoods is the point; treat any single number as approximate.</p>
+    <p><strong>Canopy</strong> is NLCD 2023 Tree Canopy Cover percent (USGS and USDA Forest Service, 30-meter), averaged within each block group. The MRLC direct download services were unreachable from the network this was built on, so the raster was read from a public cloud-optimized GeoTIFF mirror of the same NLCD 2023 product. As a cross-check, block group canopy correlates at 0.84 with Landsat NDVI greenness computed from the same summer scenes, which is the agreement expected between two independent vegetation measures. Impervious surface was not included because no readily accessible public raster was available at build time; pavement is partly captured indirectly through low canopy and high surface temperature.</p>
+    <p><strong>Geography and people.</strong> City limits are the Census TIGER 2024 place boundary for Scranton. The 69 block groups intersecting the city were clipped to city limits for the heat and canopy averages. Population and household counts come from ACS 2024 5-year estimates (2020 to 2024) at the block group level, accessed through Census Reporter, allocated to the city portion of each block group by areal interpolation. That assumes people spread evenly across a block group, which is not true in detail. The allocated city total is about 76,000, in line with published estimates. ACS block group figures carry large margins of error, especially downtown where the population is small and specialized; the gaps reported here are large, but exact percentages for individual block groups should not be over-read. Poverty uses ACS table C17002 (income-to-poverty ratio under 1.00) because the detailed poverty table is not published at block group level. Renters are table B25003, zero-vehicle households table B25044, age table B01001, median household income table B19013.</p>
+    <p><strong>Priority score</strong> averages three percentile ranks across the 69 block groups: surface temperature, low canopy (reversed canopy rank), and vulnerability, where vulnerability averages the percentile ranks of renter share, poverty rate, share age 65 and older, and zero-vehicle share. Equal weights are a choice, not a finding; a plan process could weight age or poverty more heavily and get a somewhat different list. Block groups are described by distance and direction from downtown because neighborhood names are not part of the census data and I did not want to invent boundaries.</p>
+    <p>Data credits: USGS Landsat Collection 2 Level-2 via Microsoft Planetary Computer; USGS and USDA Forest Service NLCD 2023 Tree Canopy Cover; U.S. Census Bureau TIGER 2024 geography and ACS 2024 5-year estimates via Census Reporter. Personal project by Luke Dubois, not an official City of Scranton or Scranton Abington Planning Association product.</p>
+  </section>
+</main>
+</body>
+</html>
