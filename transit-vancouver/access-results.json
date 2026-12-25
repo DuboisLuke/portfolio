@@ -1,0 +1,100 @@
+{
+  "geography": "City of Vancouver, WA (TIGER 2024 place GEOID 5374060); block groups intersecting city limits, areal interpolation by area share",
+  "acs_vintage": "ACS 2024 5-year (2020-2024), via Census Reporter",
+  "gtfs_feed_version": "20260913-20270508",
+  "frequent_routes": [
+    "050",
+    "051",
+    "060",
+    "071"
+  ],
+  "stops_served_typical_weekday": 884,
+  "frequent_stops": 121,
+  "frequent_stops_share_pct": 13.7,
+  "weekday_trips_total": 1773,
+  "weekday_trips_frequent": 576,
+  "frequent_trips_share_pct": 32.5,
+  "total_route_miles": 479.6,
+  "frequent_route_miles": 33.4,
+  "frequent_share_pct": 7.0,
+  "features": 29,
+  "city_totals_acs": {
+    "population": 195726,
+    "population_share_of_city_pct": 100.0,
+    "renter_households": 39472,
+    "renter_share_of_households_pct": 48.4,
+    "below_poverty": 26569,
+    "poverty_rate_pct": 13.7,
+    "zero_vehicle_households": 5644,
+    "zero_vehicle_share_pct": 6.9
+  },
+  "walksheds": {
+    "frequent_quarter": {
+      "population": 41890,
+      "population_share_of_city_pct": 21.4,
+      "renter_households": 11825,
+      "renter_share_of_households_pct": 65.8,
+      "below_poverty": 7829,
+      "poverty_rate_pct": 19.0,
+      "zero_vehicle_households": 1935,
+      "zero_vehicle_share_pct": 10.8,
+      "jobs": 44107,
+      "jobs_share_of_city_pct": 41.8
+    },
+    "frequent_half": {
+      "population": 82538,
+      "population_share_of_city_pct": 42.2,
+      "renter_households": 21961,
+      "renter_share_of_households_pct": 62.3,
+      "below_poverty": 14585,
+      "poverty_rate_pct": 17.9,
+      "zero_vehicle_households": 3501,
+      "zero_vehicle_share_pct": 9.9,
+      "jobs": 66935,
+      "jobs_share_of_city_pct": 63.5
+    },
+    "all_quarter": {
+      "population": 115488,
+      "population_share_of_city_pct": 59.0,
+      "renter_households": 27236,
+      "renter_share_of_households_pct": 55.4,
+      "below_poverty": 18137,
+      "poverty_rate_pct": 15.9,
+      "zero_vehicle_households": 4156,
+      "zero_vehicle_share_pct": 8.5,
+      "jobs": 86366,
+      "jobs_share_of_city_pct": 81.9
+    },
+    "all_half": {
+      "population": 170600,
+      "population_share_of_city_pct": 87.2,
+      "renter_households": 37478,
+      "renter_share_of_households_pct": 52.3,
+      "below_poverty": 24727,
+      "poverty_rate_pct": 14.7,
+      "zero_vehicle_households": 5385,
+      "zero_vehicle_share_pct": 7.5,
+      "jobs": 100732,
+      "jobs_share_of_city_pct": 95.5
+    }
+  },
+  "jobs_lodes": {
+    "city_jobs_total": 105438,
+    "vintage": "LODES8 WAC 2022 (JT00, S000)",
+    "frequent_quarter": 44107,
+    "frequent_half": 66935,
+    "all_quarter": 86366,
+    "all_half": 100732
+  },
+  "block_groups_intersecting_city": 152,
+  "outside_frequent_half": {
+    "population": 113188,
+    "population_share_of_city_pct": 57.8,
+    "renter_households": 17511,
+    "renter_share_of_households_pct": 37.8,
+    "below_poverty": 11985,
+    "poverty_rate_pct": 10.7,
+    "zero_vehicle_households": 2143,
+    "zero_vehicle_share_pct": 4.6
+  }
+}
