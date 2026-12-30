@@ -1,0 +1,46 @@
+{
+  "staging_paid_positive": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "staging_unique_ids": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "staging_tract_format": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "modeled_reconciles_staging": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "modeled_payout_reconciles": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_one_row_per_tract": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_tract_count_168": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_score_range": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_sfha_share_range": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_archetype_present": {
+    "failing_rows": 0,
+    "status": "pass"
+  },
+  "mart_claims_reconcile_modeled": {
+    "failing_rows": 0,
+    "status": "pass"
+  }
+}
