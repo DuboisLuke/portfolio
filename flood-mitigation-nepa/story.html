@@ -140,7 +140,7 @@ l.bindPopup("<strong>"+(p.place||p.county)+" tract, "+p.county+" County</strong>
 "<br>Payout "+money(p.payout)+" ("+money(p.payout_per_unit)+" per housing unit)"+
 "<br>Land in flood hazard area "+Math.round(p.sfha_land_share*100)+"%");}}).addTo(map);
 L.control.layers(null,{"Census tracts":layer},{collapsed:false}).addTo(map);
-map.fitBounds(layer.getBounds());
+map.invalidateSize();map.fitBounds(layer.getBounds(),{padding:[20,20]});setTimeout(function(){map.invalidateSize();map.fitBounds(layer.getBounds(),{padding:[20,20]});},300);
 }).catch(function(){document.getElementById("flood-map").innerHTML='<p class="fine" style="padding:16px">The map data did not load. The shortlist table below lists the top tracts.</p>';});
 var legend=L.control({position:"bottomright"});
 legend.onAdd=function(){legendDiv=L.DomUtil.create("div","legend");drawLegend();return legendDiv;};
