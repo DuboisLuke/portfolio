@@ -75,3 +75,8 @@ footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-fami
 .cta{margin:6px 0 30px;display:flex;gap:12px;flex-wrap:wrap}
 .btn.alt{background:transparent;color:var(--forest);border:2px solid var(--forest)}
 @media(max-width:640px){.pgrid.featured{grid-template-columns:1fr}.pcard>img,.pcard .banner{height:160px}}
+
+.sort-controls{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.sort-btn{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:inherit;cursor:pointer}
+.sort-btn.active{background:#1e3a2f;color:#f7f4ec;border-color:#1e3a2f}
+.map-year{color:#666;white-space:nowrap}
