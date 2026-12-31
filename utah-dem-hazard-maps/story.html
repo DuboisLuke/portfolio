@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah DEM Hazard Maps | Luke Dubois</title>
+<link rel="stylesheet" href="../style.css">
+<meta name="description" content="Hazard maps Luke Dubois made at the Utah Division of Emergency Management: Moab flooding, wildfire risk, PM2.5 air quality, wastewater discharge, and riverine flooding.">
+<meta property="og:title" content="Utah DEM Hazard Maps | Luke Dubois">
+<meta property="og:description" content="Five hazard maps from my time at the Utah Division of Emergency Management, and how maps like these support mitigation planning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://duboisluke.github.io/portfolio/utah-dem-hazard-maps/story.html">
+<meta property="og:image" content="https://duboisluke.github.io/portfolio/assets/gallery/02-utah-wildfire-risk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f7f4ec'/><g fill='none' stroke='%231e3a2f' stroke-width='1.6'><circle cx='16' cy='16' r='4'/><circle cx='16' cy='16' r='9'/><circle cx='16' cy='16' r='14'/></g><circle cx='16' cy='16' r='1.8' fill='%23c98a3d'/></svg>">
+<style>
+.story{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+.story h1{font-size:2.2rem;line-height:1.15;margin:.2em 0 .3em}
+.story h2{font-size:1.4rem;margin:42px 0 10px}
+.story p{font-size:1.06rem}
+.lede{font-size:1.18rem;line-height:1.6}
+.mapfig{margin:22px 0}
+.mapfig img{width:100%;height:auto}
+.mapfig figcaption{padding:10px 2px 0;background:transparent}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.uses div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.uses h3{margin:0 0 6px;color:var(--forest)}
+.uses p{margin:0;font-size:.98rem}
+.callout{background:#fff;border-left:4px solid var(--accent);padding:14px 18px;margin:24px 0}
+.callout p{margin:0}
+.jump{font-family:system-ui,sans-serif;font-size:.94rem;line-height:1.9}
+@media(max-width:640px){.story h1{font-size:1.7rem}}
+</style>
+</head><body>
+<header class="site"><span class="wordmark">LUKE DUBOIS</span>
+<nav><a href="../index.html">Home</a><a href="../projects.html">Projects</a><a href="../gallery.html">GIS Mapping</a><a href="https://www.linkedin.com/in/duboisluke/">LinkedIn</a></nav>
+<a class="resume" href="https://drive.google.com/file/d/1h5mKS5WZZbEAlFF8yqP4wijFuTNUEr64/view?usp=sharing">Resume</a></header>
+<main class="story">
+<p class="kicker">Utah Division of Emergency Management · 2022 to 2023</p>
+<h1>Hazard maps for Utah</h1>
+<p class="lede">At the Utah Division of Emergency Management, a big part of my job was turning hazard data into maps that planners, local officials, and residents could actually use. These five maps come from that work. Together they cover flooding, wildfire, air quality, and wastewater, and they supported hazard mitigation planning across the state, including the data behind the State of Utah Enhanced Hazard Mitigation Plan. That work contributed to an ESRI Special Achievement in GIS Award in 2023.</p>
+<p class="jump">Jump to: <a href="#moab-flooding">Moab flooding</a> · <a href="#wildfire">Wildfire risk</a> · <a href="#air-quality">Air quality</a> · <a href="#wastewater">Wastewater discharge</a> · <a href="#riverine-flooding">Riverine flooding</a></p>
+<p>Click any map to view it full size.</p>
+
+<h2 id="moab-flooding">Moab and Grand County flooding</h2>
+<p>In August 2022, a major storm flooded parts of Moab and Grand County. This map puts the damage in context: where the flooding hit, how it lines up with mapped flood-hazard zones, and which infrastructure was damaged. After an event like this, a map like this helps everyone work from the same picture. Local officials can see where recovery needs are concentrated, state staff can compare damage against the hazard zones that were already on the books, and residents can understand why some places flooded and others did not.</p>
+<figure class="mapfig"><img src="../assets/gallery/01-moab-grand-county-flooding.jpg" alt="Moab and Grand County flooding map showing flood damages from the August 2022 storm, flood-hazard zones, and damaged infrastructure" loading="lazy"><figcaption><strong>Moab &amp; Grand County Flooding (2022).</strong> Flood damages from the August 2022 storm, with flood-hazard zones and damaged infrastructure. <a href="../assets/gallery/01-moab-grand-county-flooding.jpg">Open full size</a></figcaption></figure>
+
+<h2 id="wildfire">Utah wildfire risk</h2>
+<p>This map shows wildfire hazard risk across Utah by census tract, so risk is tied to the communities who live with it, not just to the landscape. That matters for mitigation planning. A tract-level view helps a county or a fire district see which neighborhoods sit in the highest-risk areas, where defensible-space and home-hardening outreach would matter most, and where a fuel-reduction project would protect the most people. It also gives grant applications a clear, defensible way to show need.</p>
+<figure class="mapfig"><img src="../assets/gallery/02-utah-wildfire-risk.jpg" alt="Utah wildfire risk map shaded by census tract" loading="lazy"><figcaption><strong>Utah Wildfire Risk (2023).</strong> Wildfire hazard risk across Utah, by census tract. <a href="../assets/gallery/02-utah-wildfire-risk.jpg">Open full size</a></figcaption></figure>
+
+<h2 id="air-quality">Utah air quality: PM2.5</h2>
+<p>Fine particulate pollution, PM2.5, is a health hazard that behaves differently from a flood or a fire. It builds up over whole valleys and whole winters. This map shows PM2.5 levels across Utah so the pattern is easy to see at a glance: where air quality is a recurring problem, and where it is not. For public communication, that kind of clarity helps. People can find their own community on the map, and conversations about wood burning, dust, or winter inversions start from shared facts instead of anecdotes.</p>
+<figure class="mapfig"><img src="../assets/gallery/03-utah-air-quality-pm25.jpg" alt="Utah air quality map showing fine particulate PM2.5 pollution levels" loading="lazy"><figcaption><strong>Utah Air Quality: PM2.5 (2023).</strong> Fine particulate air pollution levels across Utah. <a href="../assets/gallery/03-utah-air-quality-pm25.jpg">Open full size</a></figcaption></figure>
+
+<h2 id="wastewater">Utah wastewater discharge hazard risk</h2>
+<p>Not every hazard is natural. This map shows wastewater discharge hazard risk across Utah, a reminder that mitigation planning also has to account for infrastructure and what happens when it fails. Mapping where that risk concentrates helps prioritize inspections, upgrades, and contingency planning, and it helps local officials ask better questions about the systems their communities depend on before something goes wrong.</p>
+<figure class="mapfig"><img src="../assets/gallery/04-utah-wastewater-discharge.jpg" alt="Utah wastewater discharge hazard risk map" loading="lazy"><figcaption><strong>Utah Wastewater Discharge Hazard Risk (2023).</strong> Wastewater discharge hazard risk across Utah. <a href="../assets/gallery/04-utah-wastewater-discharge.jpg">Open full size</a></figcaption></figure>
+
+<h2 id="riverine-flooding">Utah riverine flooding risk</h2>
+<p>This map shows riverine flooding risk across Utah by census tract. Like the wildfire map, the tract geography is the point: it connects flood risk to population, which is what mitigation funding decisions usually turn on. A community can use a map like this to see whether its highest-risk tracts are also its most populated, to screen where elevation, floodproofing, or buyout programs might make sense, and to make the case for FEMA Hazard Mitigation Assistance funding with evidence instead of assertions.</p>
+<figure class="mapfig"><img src="../assets/gallery/05-utah-riverine-flooding-risk.jpg" alt="Utah riverine flooding risk map shaded by census tract" loading="lazy"><figcaption><strong>Utah Riverine Flooding Risk (2023).</strong> Riverine flooding risk across Utah, by census tract. <a href="../assets/gallery/05-utah-riverine-flooding-risk.jpg">Open full size</a></figcaption></figure>
+
+<div class="callout"><p>One honest limit: tract-level risk maps are screening tools. They show where to look closer, not whether a specific home or parcel is safe. Parcel-level decisions still need site data, elevation, and local knowledge.</p></div>
+
+<h2>How maps like these get used</h2>
+<div class="uses">
+<div><h3>Mitigation planning</h3><p>State and local hazard mitigation plans have to show where risk is highest and who is exposed. Maps at census tract scale feed directly into that risk assessment and into the strategies that follow from it.</p></div>
+<div><h3>Grant prioritization</h3><p>Mitigation dollars are competitive. A clear map of risk and exposure helps a community show need, compare project areas, and put limited funding where it protects the most people.</p></div>
+<div><h3>Local decisions</h3><p>County commissioners, city councils, and fire districts make land use and infrastructure decisions with long shadows. A readable hazard map puts risk on the table while there is still time to act on it.</p></div>
+<div><h3>Public communication</h3><p>People engage with a map of their own community in a way they rarely engage with a table. These maps were built to be legible to non-specialists, because preparedness starts with understanding your own risk.</p></div>
+</div>
+<p>These maps were one part of a broader GIS program I supported at Utah DEM, alongside administering the division's ArcGIS Online organization, building a statewide Survey123 hazard database, and an Experience Builder app that flags properties inside FEMA floodplains. You can see more of my mapping work in the <a href="../gallery.html">GIS Mapping gallery</a>.</p>
+</main>
+<footer>©2026 by Luke Dubois.</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Map viewer" hidden>
+<button class="lb-close" id="lbClose" aria-label="Close">×</button>
+<button class="lb-prev" id="lbPrev" aria-label="Previous map">‹</button>
+<figure class="lb-figure"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+<button class="lb-next" id="lbNext" aria-label="Next map">›</button>
+</div>
+<script>
+(function(){
+  var figs = Array.prototype.slice.call(document.querySelectorAll('.mapfig'));
+  var lb = document.getElementById('lightbox');
+  var img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap');
+  var current = 0;
+  function show(i){
+    current = (i + figs.length) % figs.length;
+    var im = figs[current].querySelector('img');
+    img.src = im.getAttribute('src');
+    img.alt = im.getAttribute('alt') || '';
+    cap.innerHTML = figs[current].querySelector('figcaption').innerHTML;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){ lb.hidden = true; document.body.style.overflow = ''; }
+  figs.forEach(function(f,i){
+    f.addEventListener('click', function(e){
+      if(e.target.closest('a')) return;
+      show(i);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', hide);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(current - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(current + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') hide();
+    if(e.key === 'ArrowLeft') show(current - 1);
+    if(e.key === 'ArrowRight') show(current + 1);
+  });
+})();
+</script>
+</body></html>
