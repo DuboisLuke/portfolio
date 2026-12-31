@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid to flood again: prioritizing mitigation in northeastern Pennsylvania | Luke Dubois</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="story-assets/leaflet/leaflet.css">
 <style>
   body{display:block}
   .story{max-width:820px;margin:0 auto;padding:36px 22px 64px}
@@ -27,7 +28,7 @@
   .fine{font-family:system-ui,sans-serif;font-size:.88rem;color:#555}
   @media(max-width:640px){.bigstats{grid-template-columns:1fr}.story h1{font-size:1.7rem}
     table.results{font-size:.8rem}table.results th,table.results td{padding:6px 5px}}
-</style>
+.map{height:540px;border:1px solid var(--line);border-radius:8px;z-index:0}.mapctl{font-family:system-ui,sans-serif;font-size:.92rem;margin:0 0 10px}.legend{background:#fff;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:system-ui,sans-serif;font-size:.82rem;line-height:1.7}.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}@media(max-width:640px){.map{height:420px}}</style>
 </head>
 <body>
 <header class="site">
@@ -56,27 +57,22 @@
   <p>I aggregated paid claims to census tracts using the dataset's own census geography, never its rounded coordinates, then joined FEMA flood hazard zones and American Community Survey demographics. The priority score weights payout per housing unit (30), paid claims per 1,000 housing units (25), distinct loss years (15), share of tract land in the Special Flood Hazard Area (15), and a vulnerability average of poverty, renter, and pre-1960 housing shares (15), each as a percentile rank across 168 tracts.</p>
 
   <figure>
-    <img src="story-assets/map-priority-score.png" alt="Map of Lackawanna, Luzerne, and Wyoming counties shaded by flood mitigation priority score by census tract">
-    <figcaption>Mitigation priority score by census tract. The darkest tracts cluster in Scranton, Wilkes-Barre, and the Wyoming Valley river towns.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="story-assets/map-payout-per-unit.png" alt="Map of NFIP dollars paid per housing unit by census tract">
-    <figcaption>Paid claims per housing unit. One West Pittston tract alone received about $31.6 million, mostly from Lee.</figcaption>
+    <div class="mapctl"><label>Shade tracts by
+    <select id="flood-metric">
+      <option value="priority">Mitigation priority score</option>
+      <option value="archetype">First mitigation screen</option>
+      <option value="payout">Payout per housing unit</option>
+      <option value="sfha">Share of land in flood hazard area</option>
+    </select></label></div>
+    <div id="flood-map" class="map" role="img" aria-label="Interactive map of Lackawanna, Luzerne, and Wyoming county census tracts shaded by flood mitigation priority. The shortlist table below lists the top tracts."></div>
+    <figcaption>Mitigation priority by census tract. The darkest tracts cluster in Scranton, Wilkes-Barre, and the Wyoming Valley river towns. Switch the shading to see the first mitigation screen, payout per housing unit (one West Pittston tract alone received about $31.6 million, mostly from Lee), or mapped flood hazard share. Click a tract for its numbers.</figcaption>
+    <noscript><p class="fine">The interactive map needs JavaScript. The shortlist table below lists the top tracts.</p></noscript>
   </figure>
 
   <h2>What kind of mitigation fits where</h2>
   <p>Tract data cannot design a project, but it can screen which family of mitigation to investigate first. I applied transparent rules in order: drainage and stormwater screening where half or more of paid claims were rated outside the Special Flood Hazard Area, which points at pluvial flooding the map does not capture; buyout screening where repeat losses, high average payouts, and below-median home values make acquisition likely to beat elevation on benefit-cost; insurance outreach where mapped floodplain is large but claims are few, which may mean low uptake rather than low risk; floodproofing where median water depth in claims is shallow; and elevation screening for the rest of the mapped-floodplain repeat-loss tracts.</p>
 
-  <figure>
-    <img src="story-assets/map-archetypes.png" alt="Map of census tracts colored by first mitigation screening type">
-    <figcaption>First mitigation screen per tract. Among the top 25 priority tracts: 11 floodproofing, 10 drainage, 2 buyout, and 2 elevation screens.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="story-assets/map-sfha-share.png" alt="Map of share of tract land in the Special Flood Hazard Area">
-    <figcaption>Share of tract land in the Special Flood Hazard Area, from the National Flood Hazard Layer. Claims and mapped risk overlap, but 38 percent of rated paid claims were for properties rated outside this area.</figcaption>
-  </figure>
+  <p>Among the top 25 priority tracts, the first screen is floodproofing for 11, drainage for 10, buyout for 2, and elevation for 2. Claims and mapped risk overlap, but 38 percent of rated paid claims were for properties rated outside the Special Flood Hazard Area. Both views are in the map above.</p>
 
   <h2>The shortlist</h2>
   <table class="results">
@@ -92,7 +88,7 @@
     <tr><td>Luzerne 2139</td><td>353</td><td>$6.6M</td><td>11</td><td>Floodproofing</td></tr>
     <tr><td>Pittston 2107, Luzerne</td><td>34</td><td>$1.5M</td><td>9</td><td>Buyout</td></tr>
   </table>
-  <p class="fine">Full ranked table with scores, demographics, and screening reasons: <a href="data/mart_tract_priority.csv">mart_tract_priority.csv</a>. Methods and code: <a href="README.md">README</a>, <a href="tools/pull_raw.py">pull_raw.py</a>, <a href="tools/analysis.py">analysis.py</a>, <a href="results.json">results.json</a>.</p>
+  <p class="fine">Full ranked table with scores, demographics, and screening reasons: <a href="data/mart_tract_priority.csv">mart_tract_priority.csv</a>. Methods and code: <a href="README.md">README</a>, <a href="tools/pull_raw.py">pull_raw.py</a>, <a href="tools/analysis.py">analysis.py</a>, <a href="results.json">results.json</a>, <a href="data/tracts.geojson">tract map data (GeoJSON)</a>.</p>
 
   <div class="callout">
     <p><strong>Read this before using the ranking.</strong> Claims measure insured loss, not flood risk. A tract with few claims may have low insurance uptake, not low water. This is screening to prioritize parcel-level investigation, first-floor elevation surveys, and benefit-cost analysis for programs like FEMA Flood Mitigation Assistance and Hazard Mitigation Grant Program. It is not engineering design, and it cannot identify individual repetitive-loss properties.</p>
@@ -101,6 +97,58 @@
   <h2>Methods and caveats</h2>
   <p>Data: OpenFEMA NFIP Redacted Claims v3 (as of November 16, 2026), pulled through the API with pagination and count reconciliation per county; FEMA National Flood Hazard Layer flood hazard zones via the PASDA Pennsylvania mirror, October 2026 vintage, geometry generalized about 5 meters; ACS 2024 5-year tract estimates; TIGER/Line 2024 tracts and places. This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.</p>
   <p>Paid claims only, building plus contents. Of 5,553 paid claims, 5,219 locate to a tract in the three counties; 334 have no usable tract geography and stay in the overall total only, outside the tract ranking. Claim geography uses an older tract vintage for some tracts, allocated to 2020 tracts with Census relationship-file land-area weights, so a few tract claim counts are fractional. Dollars are nominal across five decades. Rated flood zone is the zone at time of loss, and old zone codes B and C count as outside the Special Flood Hazard Area. The pipeline is staged, modeled, and mart layers in Parquet with 11 DuckDB tests, all passing, including reconciliation back to staging totals.</p>
+<script src="story-assets/leaflet/leaflet.js"></script>
+<script>
+(function(){
+var map=L.map("flood-map",{scrollWheelZoom:false}).setView([41.35,-75.8],9);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var metric="priority",layer,legendDiv;
+var archColors={"Buyout screening":"#7b3294","Elevation screening":"#2e6b4f",
+"Floodproofing screening":"#2c7fb8","Drainage and stormwater screening":"#e08214",
+"Insurance and outreach screening":"#969696"};
+var scales={
+priority:{breaks:[20,40,60,75,88],colors:["#ffffcc","#fed976","#feb24c","#fd8d3c","#f03b20","#bd0026"],
+labels:["0 to 20","20 to 40","40 to 60","60 to 75","75 to 88","88 to 100"],title:"Priority score",
+val:function(p){return p.priority_score;}},
+payout:{breaks:[100,500,1500,4000,10000],colors:["#ffffcc","#fed976","#feb24c","#fd8d3c","#f03b20","#bd0026"],
+labels:["Under $100","$100 to $500","$500 to $1,500","$1,500 to $4,000","$4,000 to $10,000","Over $10,000"],
+title:"Payout per housing unit",val:function(p){return p.payout_per_unit;}},
+sfha:{breaks:[.02,.08,.18,.35,.55],colors:["#f7fbff","#deebf7","#9ecae1","#4292c6","#2171b5","#08306b"],
+labels:["Under 2%","2 to 8%","8 to 18%","18 to 35%","35 to 55%","Over 55%"],
+title:"Land in flood hazard area",val:function(p){return p.sfha_land_share;}}};
+function style(f){
+var p=f.properties;
+if(metric==="archetype"){return{fillColor:archColors[p.mitigation_archetype]||"#ccc",fillOpacity:.68,color:"#fff",weight:.6};}
+var s=scales[metric],v=s.val(p),c=s.colors[5];
+for(var i=0;i<s.breaks.length;i++){if(v<s.breaks[i]){c=s.colors[i];break;}}
+return{fillColor:c,fillOpacity:.68,color:"#fff",weight:.6};}
+function money(v){return "$"+Math.round(v).toLocaleString();}
+function drawLegend(){
+if(metric==="archetype"){
+legendDiv.innerHTML="<strong>First screen</strong><br>"+Object.keys(archColors).map(function(k){
+return '<i style="background:'+archColors[k]+'"></i>'+k.replace(" screening","");}).join("<br>");
+}else{var s=scales[metric];
+legendDiv.innerHTML="<strong>"+s.title+"</strong><br>"+s.colors.map(function(c,i){
+return '<i style="background:'+c+'"></i>'+s.labels[i];}).join("<br>");}}
+fetch("data/tracts.geojson").then(function(r){return r.json();}).then(function(d){
+layer=L.geoJSON(d,{style:style,onEachFeature:function(f,l){
+var p=f.properties;
+l.bindPopup("<strong>"+(p.place||p.county)+" tract, "+p.county+" County</strong>"+
+"<br>Priority rank "+p.priority_rank+" of 168, score "+p.priority_score.toFixed(1)+
+"<br>First screen: "+p.mitigation_archetype+
+"<br>Paid claims "+Math.round(p.paid_claims)+" in "+Math.round(p.distinct_loss_years)+" loss years"+
+"<br>Payout "+money(p.payout)+" ("+money(p.payout_per_unit)+" per housing unit)"+
+"<br>Land in flood hazard area "+Math.round(p.sfha_land_share*100)+"%");}}).addTo(map);
+L.control.layers(null,{"Census tracts":layer},{collapsed:false}).addTo(map);
+map.fitBounds(layer.getBounds());
+}).catch(function(){document.getElementById("flood-map").innerHTML='<p class="fine" style="padding:16px">The map data did not load. The shortlist table below lists the top tracts.</p>';});
+var legend=L.control({position:"bottomright"});
+legend.onAdd=function(){legendDiv=L.DomUtil.create("div","legend");drawLegend();return legendDiv;};
+legend.addTo(map);
+document.getElementById("flood-metric").addEventListener("change",function(e){
+metric=e.target.value;drawLegend();if(layer)layer.setStyle(style);});
+})();
+</script>
 </main>
 </body>
 </html>
