@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Quality Sensors for Salt Lake City Bus Routes | Luke Dubois</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="story-assets/leaflet/leaflet.css">
+<style>body{display:block}.story{max-width:860px;margin:0 auto;padding:36px 22px 64px}.story h1{font-size:2.2rem;line-height:1.15}.story h2{font-size:1.35rem;margin:38px 0 10px}.story p{font-size:1.06rem;line-height:1.65}.lede{font-size:1.18rem}.callout{background:#fff;border-left:4px solid var(--accent);padding:14px 18px;margin:22px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.steps div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}.steps strong{color:var(--forest);display:block;margin-bottom:6px}.fine{font-family:system-ui,sans-serif;font-size:.9rem;color:#555}img{max-width:100%}table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:nth-child(2),td:nth-child(2){text-align:left}.scroll{overflow-x:auto}@media(max-width:640px){.steps{grid-template-columns:1fr}.story h1{font-size:1.7rem}}.mapwrap{margin:22px 0}.map{height:520px;border:1px solid var(--line);border-radius:8px;z-index:0}.mapctl{font-family:system-ui,sans-serif;font-size:.92rem;margin:0 0 10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}.legend{background:#fff;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:system-ui,sans-serif;font-size:.82rem;line-height:1.7}.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}@media(max-width:640px){.map{height:400px}}</style></head>
+<body><header class="site"><span class="wordmark">LUKE DUBOIS</span><nav><a href="../index.html">Home</a><a href="../projects.html">Projects</a></nav></header>
+<main class="story">
+<p class="kicker">Environmental justice · Transit electrification · Air quality monitoring</p>
+<h1>Air quality sensors for Salt Lake City bus routes</h1>
+<p class="lede">Which bus routes should get cleaner buses and air quality sensors first? I first answered that question in Spring 2022 for CMP 6455, Advanced GIS Applications, with Carrie Marsh and Lonnie Olson. This is a new version of that analysis, following the same partner-weighted suitability approach with current routes and current data. The previous report is linked at the bottom.</p>
+<div class="callout"><p><strong>The short answer:</strong> Route 551 (International Center) has the highest combined suitability, because it runs through the industrial west side where major air sources, asthma, and social vulnerability overlap. It only runs 12 weekday trips, though. Among frequent routes, Route 205 (500 East), Route 509 (900 West), Route 200 (State Street North), and Route 1 (South Temple) lead. Routes 35 and 217, our top picks in 2022, rank seventh and eighth combined, and first and fourth in the health and socioeconomic scenario.</p></div>
+<div class="steps">
+<div><strong>1. Pollution and health</strong>EPA major air sources, CDC asthma estimates, and major-road proximity.</div>
+<div><strong>2. Who lives there</strong>CDC Social Vulnerability Index themes and ACS 2024 demographics for 251 tracts.</div>
+<div><strong>3. Current routes</strong>UTA December 2026 GTFS, 35 local routes scored within a half mile.</div>
+</div>
+<h2>Why start where pollution and vulnerability overlap</h2>
+<p>Air pollution exposure and the resources to avoid it are not evenly distributed. Households with lower incomes are more likely to live near industrial sources and busy corridors, less likely to be able to move away from poor air, and more likely to depend on the bus itself. Putting electric buses and portable sensors on the routes through those neighborhoods first directs both the emissions benefit and the monitoring data to the people carrying the highest burden.</p>
+<h2>What I found</h2>
+<p>Two scenarios tell two parts of the story, just as they did in 2022. Scenario 1, built only from major air point sources and major-road proximity, puts Route 551 first, then the central corridors: Routes 200, 205, 1, and 2. That is the exposure map. Scenario 2, built from asthma and the socioeconomic and health themes of the Social Vulnerability Index, puts Route 35 first, then Routes 551, 509, and 217. That is the vulnerability map, and it pulls west, exactly as our 2022 health scenario did.</p>
+<p>The combined score blends all eight partner-ranked factors. Route 551 leads it, which says more about where it goes than how much service it carries: 12 weekday trips past some of the most suitable tracts in the county. For a first round of sensors and electric buses, I would pair that signal with frequency. Routes 205, 509, 200, and 1 combine high suitability with real service levels, and Routes 35 and 217 remain the strongest east-west and west-side north-south options.</p>
+<figure class="mapwrap">
+<div class="mapctl"><label>Shade tracts and color routes by
+<select id="bus-metric">
+<option value="combined">Combined score</option>
+<option value="scenario1">Scenario 1: point sources and roads</option>
+<option value="scenario2">Scenario 2: asthma and socioeconomic</option>
+</select></label>
+<label><input type="checkbox" id="bus-top10"> Top 10 routes only</label></div>
+<div id="bus-map" class="map" role="img" aria-label="Interactive map of Salt Lake County census tracts shaded by suitability, with scored bus routes. The table below lists the top 10 routes."></div>
+<figcaption class="fine">Suitability by census tract with the 35 scored local routes. Darker tracts and routes score higher. Click a tract or route for its scores. Use the layer control to toggle tracts and routes.</figcaption>
+<noscript><p class="fine">The interactive map needs JavaScript. The table below lists the top 10 routes and their scores.</p></noscript>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Rank</th><th>Route</th><th>Combined</th><th>Scenario 1</th><th>Scenario 2</th><th>People within 1/2 mile</th><th>Weekday trips</th><th>Poverty</th><th>Median income</th><th>Asthma</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>551</strong> International Center</td><td>78.4</td><td>89.7</td><td>74.0</td><td>10,308</td><td>12</td><td>15%</td><td>$64,761</td><td>11.2%</td></tr>
+<tr><td>2</td><td><strong>205</strong> 500 East</td><td>73.0</td><td>87.1</td><td>65.4</td><td>105,324</td><td>63</td><td>15%</td><td>$69,279</td><td>11.2%</td></tr>
+<tr><td>3</td><td><strong>509</strong> 900 W Shuttle</td><td>72.8</td><td>77.8</td><td>73.5</td><td>41,309</td><td>64</td><td>14%</td><td>$73,326</td><td>11.2%</td></tr>
+<tr><td>4</td><td><strong>200</strong> State Street North</td><td>72.3</td><td>87.4</td><td>65.5</td><td>64,274</td><td>132</td><td>15%</td><td>$68,387</td><td>11.3%</td></tr>
+<tr><td>5</td><td><strong>1</strong> South Temple</td><td>71.6</td><td>86.8</td><td>63.5</td><td>63,494</td><td>136</td><td>17%</td><td>$63,256</td><td>11.1%</td></tr>
+<tr><td>6</td><td><strong>513</strong> Industrial Business Park Shuttle</td><td>71.5</td><td>79.3</td><td>71.6</td><td>39,094</td><td>8</td><td>14%</td><td>$74,331</td><td>11.1%</td></tr>
+<tr><td>7</td><td><strong>35</strong> 3500 South</td><td>70.1</td><td>63.0</td><td>74.0</td><td>72,036</td><td>135</td><td>10%</td><td>$85,936</td><td>11.3%</td></tr>
+<tr><td>8</td><td><strong>217</strong> Redwood Road</td><td>69.7</td><td>66.9</td><td>72.3</td><td>60,963</td><td>135</td><td>11%</td><td>$78,481</td><td>11.3%</td></tr>
+<tr><td>9</td><td><strong>2</strong> 200 South</td><td>67.6</td><td>84.1</td><td>58.0</td><td>31,448</td><td>136</td><td>22%</td><td>$57,182</td><td>11.2%</td></tr>
+<tr><td>10</td><td><strong>9</strong> 900 South</td><td>66.8</td><td>79.4</td><td>61.3</td><td>46,741</td><td>134</td><td>17%</td><td>$70,296</td><td>11.1%</td></tr>
+</tbody></table></div>
+<img src="story-assets/chart-top-routes.png" alt="Grouped bar chart of the top 10 combined routes under scenario 1, scenario 2, and the combined score">
+<h2>Method</h2>
+<p>In 2022, six project partners ranked eight factors for us, and I kept their order: pollution point sources first, then health risks, housing type and transportation, socioeconomic status, household composition and disability, population density, traffic proximity, and minority status and language. I translated that ranking into weights of 22, 18, 15, 13, 11, 9, 7, and 5 percent. Our original report did not publish numeric weights, so these weights are my transparent translation of the partners' ranking, not recovered values from 2022.</p>
+<p>Each factor is a current public layer, converted to a percentile rank across the county's 251 census tracts. Point sources are the 23 EPA Facility Registry Service facilities in the county classified as major air sources, plus nearby sources just outside the county line, mapped as kernel density with a 2.5 mile bandwidth, the radius we used in 2022. Health is CDC PLACES current asthma prevalence by tract. Housing and transportation, socioeconomic status, household composition and disability, and minority status come from the four CDC Social Vulnerability Index 2022 themes. Population density and the demographics in the table come from ACS 2024 five-year estimates. Traffic proximity is the share of each tract within a half mile of a primary or secondary road in the Census TIGER road file.</p>
+<p>Scenario 1 renormalizes just the point source and traffic weights. Scenario 2 renormalizes asthma and the four Social Vulnerability Index themes. The combined score uses all eight. I buffered each of the 35 local UTA routes by a half mile, allocated tract population into the buffer by land-area share, and scored each route by the population-weighted suitability of the people who live along it. Express, intercity, flex, and canyon services are excluded. Weekday trips come from the December 2026 UTA GTFS feed. Route and departure data provided by permission of UTA.</p>
+<h2>Caveats</h2>
+<p>This is a screening tool, not a ridership or emissions model. It counts who lives near a route, not who rides it, and areal interpolation assumes people are spread evenly across each tract. Kernel density shows where major sources cluster, not where their plumes actually travel during an inversion. CDC PLACES asthma values are modeled estimates, the Social Vulnerability Index is a 2022 release built on earlier ACS data, and ACS five-year estimates carry margins of error I have not propagated into the ranks, so neighboring ranks are a tier, not a precise order. The weights are a stated choice. Air quality itself is not measured here. That is the point of the sensors.</p>
+<p class="fine">Data: EPA Facility Registry Service, CDC PLACES, CDC Social Vulnerability Index 2022, ACS 2024 five-year estimates, Census TIGER tracts and roads, UTA GTFS (December 2026 service). <a href="data/route_rankings.csv">Route rankings (CSV)</a> · <a href="data/tract_index.csv">Tract suitability (CSV)</a> · <a href="results.json">Results (JSON)</a> · <a href="data/tracts.geojson">Tract map data (GeoJSON)</a> · <a href="data/routes.geojson">Route map data (GeoJSON)</a> · <a href="tools/redo_analysis.py">Analysis script</a></p>
+<h2>How this compares with the previous analysis</h2>
+<p>Our Spring 2022 version used the same basic design: partner-weighted suitability from EPA point sources, asthma, Social Vulnerability Index scores, road proximity, and census demographics, in two scenarios. Scenario 1 pointed to Route 217 running north and south and Route 35 running east and west, with the most suitable areas in the northern and western valley. Scenario 2 kept Routes 217 and 35 at mid to high suitability and singled out Route 519 for a concentrated stretch of high suitability.</p>
+<p>With the method held closer to the original, the agreement is much stronger than a demographics-only version suggested. Route 35 now ranks first in scenario 2 and seventh combined. Route 217 ranks fourth in scenario 2 and eighth combined. Both are still top-tier west-side corridors, and the western industrial routes around them, 551, 509, and 513, fill much of the combined top ten. Route 519 is not among the 35 local routes in the current UTA feed that I scored, so it has no current rank.</p>
+<p>What changed is the center of the map. The central Salt Lake City corridors, Routes 205, 200, 1, and 2, score far higher in scenario 1 now, because current major-source density and major-road proximity concentrate there as well as in the industrial west. Newer asthma, vulnerability, and demographic data, a changed route network, and my stated weights explain the rest of the reshuffle. The through line from 2022 still holds: the west and north sides of the valley, and the central corridors that serve them, are where cleaner buses and better air quality data would help first.</p>
+<h2>Previous version</h2>
+<p>This analysis began as a University of Utah Advanced GIS Applications project, built in R with final print map layouts in QGIS. <a href="https://docs.google.com/document/d/1wnlsaM805J9VA5Wu3aEH7jXfzQT5FoHGtRf-ii1kvBc/edit?usp=drivesdk">Read the previous report: Suitability Analysis (GIS) for Air Quality Monitoring for SLC Bus Routes</a>.</p>
+<script src="story-assets/leaflet/leaflet.js"></script>
+<script>
+(function(){
+var map=L.map("bus-map",{scrollWheelZoom:false}).setView([40.68,-111.93],10);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var breaks=[20,35,50,65,80],colors=["#ffffcc","#fed976","#feb24c","#fd8d3c","#f03b20","#bd0026"];
+function color(v){for(var i=0;i<breaks.length;i++){if(v<breaks[i])return colors[i];}return colors[5];}
+var metric="combined",tractLayer,routeLayer,top10=false;
+var labels={combined:"Combined",scenario1:"Scenario 1",scenario2:"Scenario 2"};
+var tkey={combined:"suit_combined",scenario1:"suit_scenario1",scenario2:"suit_scenario2"};
+function tractStyle(f){return{fillColor:color(f.properties[tkey[metric]]),fillOpacity:.62,color:"#fff",weight:.6};}
+function routeStyle(f){return{color:color(f.properties[metric]),weight:f.properties.rank<=10?4:2,opacity:.95};}
+function pct(v){return v==null?"n/a":Math.round(v*100)+"%";}
+Promise.all([fetch("data/tracts.geojson").then(function(r){return r.json();}),
+fetch("data/routes.geojson").then(function(r){return r.json();})]).then(function(d){
+tractLayer=L.geoJSON(d[0],{style:tractStyle,onEachFeature:function(f,l){
+var p=f.properties;
+l.bindPopup("<strong>"+p.NAMELSAD+"</strong><br>Combined "+p.suit_combined.toFixed(1)+
+"<br>Scenario 1 "+p.suit_scenario1.toFixed(1)+"<br>Scenario 2 "+p.suit_scenario2.toFixed(1)+
+"<br>Population "+p.pop.toLocaleString()+"<br>Poverty "+pct(p.poverty)+
+"<br>Asthma "+(p.asthma_pct==null?"n/a":p.asthma_pct.toFixed(1)+"%"));}}).addTo(map);
+routeLayer=L.geoJSON(d[1],{style:routeStyle,onEachFeature:function(f,l){
+var p=f.properties;
+l.bindPopup("<strong>Route "+p.route+" "+p.name+"</strong><br>Combined rank "+p.rank+" of 35"+
+"<br>Combined "+p.combined+"<br>Scenario 1 "+p.scenario1+"<br>Scenario 2 "+p.scenario2+
+"<br>Weekday trips "+p.weekday_trips+"<br>People within a half mile "+p.pop_served.toLocaleString());}}).addTo(map);
+L.control.layers(null,{"Tract suitability":tractLayer,"Bus routes":routeLayer},{collapsed:false}).addTo(map);
+map.fitBounds(tractLayer.getBounds());
+}).catch(function(){document.getElementById("bus-map").innerHTML='<p class="fine" style="padding:16px">The map data did not load. The table below lists the top 10 routes and their scores.</p>';});
+var legend=L.control({position:"bottomright"});
+legend.onAdd=function(){var div=L.DomUtil.create("div","legend");
+div.innerHTML="<strong>Suitability</strong><br>"+colors.map(function(c,i){
+var lo=i===0?0:breaks[i-1],hi=i<breaks.length?breaks[i]:100;
+return '<i style="background:'+c+'"></i>'+lo+" to "+hi;}).join("<br>");return div;};
+legend.addTo(map);
+document.getElementById("bus-metric").addEventListener("change",function(e){
+metric=e.target.value;
+if(tractLayer)tractLayer.setStyle(tractStyle);
+if(routeLayer)routeLayer.setStyle(routeStyle);});
+document.getElementById("bus-top10").addEventListener("change",function(e){
+top10=e.target.checked;
+if(routeLayer)routeLayer.eachLayer(function(l){
+if(top10&&l.feature.properties.rank>10){l.setStyle({opacity:0});}
+else{l.setStyle(routeStyle(l.feature));}});});
+})();
+</script>
+</main></body></html>
