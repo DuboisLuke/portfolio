@@ -1,3 +1,4 @@
+<!--redeploy-trigger-2026-12-31-->
 # Luke Dubois — Portfolio
 
 Personal portfolio site: GIS maps and planning research. Three pages
